@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{43cf3a53-f6c0-f111-aaaf-002248db5e97}" name="Service Agent" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Authored by @maker-studio/cds-maker-sdk (persona/security role).</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendcr_case" level="Local" />
+    <RolePrivilege name="prvAppendcr_caseresolutionprocess" level="Global" />
+    <RolePrivilege name="prvAppendTocr_Asset" level="Local" />
+    <RolePrivilege name="prvAppendTocr_case" level="Local" />
+    <RolePrivilege name="prvAppendTocr_caseresolutionprocess" level="Global" />
+    <RolePrivilege name="prvAppendTocr_Site" level="Global" />
+    <RolePrivilege name="prvAssigncr_case" level="Local" />
+    <RolePrivilege name="prvCreatecr_case" level="Local" />
+    <RolePrivilege name="prvCreatecr_caseresolutionprocess" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvReadAppModule" level="Global" />
+    <RolePrivilege name="prvReadcr_Asset" level="Local" />
+    <RolePrivilege name="prvReadcr_case" level="Local" />
+    <RolePrivilege name="prvReadcr_caseresolutionprocess" level="Global" />
+    <RolePrivilege name="prvReadcr_Site" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvWritecr_case" level="Local" />
+    <RolePrivilege name="prvWritecr_caseresolutionprocess" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+  </RolePrivileges>
+</Role>

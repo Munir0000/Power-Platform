@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{927a643b-a7c1-f111-aaaf-002248db5e97}" Name="Case Resolution Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/CaseResolutionProcess-927A643B-A7C1-F111-AAAF-002248DB5E97.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>cr_caseresolutionprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>cr_case</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Case Resolution Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{c47fe3a4-912e-45e6-a8a0-83a197205b04}">
+      <label languagecode="1033" description="Identify" />
+    </steplabels>
+    <steplabels id="{84102cc7-08a1-42ce-9ef0-7eab33af4cae}">
+      <label languagecode="1033" description="Category" />
+    </steplabels>
+    <steplabels id="{90ffb790-f63c-44f5-94b1-80f848a27335}">
+      <label languagecode="1033" description="Priority" />
+    </steplabels>
+    <steplabels id="{e1353dff-b710-4e81-a433-a55a249fc12b}">
+      <label languagecode="1033" description="Site" />
+    </steplabels>
+    <steplabels id="{1c4710da-b2f0-411d-ab1f-f4319ce093f2}">
+      <label languagecode="1033" description="Asset" />
+    </steplabels>
+    <steplabels id="{5c7e6b0c-3f5e-4f1e-ad05-71745285c740}">
+      <label languagecode="1033" description="Approve " />
+    </steplabels>
+    <steplabels id="{80e21c17-ef79-4731-be01-7909a9c31c1c}">
+      <label languagecode="1033" description="Access Approved" />
+    </steplabels>
+    <steplabels id="{12d13610-7e89-4c97-a0bb-fe558cde6ed6}">
+      <label languagecode="1033" description="Diagnose " />
+    </steplabels>
+    <steplabels id="{4a4af282-4255-41ea-8a0d-769a38eb0d3e}">
+      <label languagecode="1033" description="Description" />
+    </steplabels>
+    <steplabels id="{725b93ed-6d0a-4b52-a118-68bad333c80f}">
+      <label languagecode="1033" description="Due Date" />
+    </steplabels>
+    <steplabels id="{04685b0f-b9a7-42cf-960e-54bf0e89a0ae}">
+      <label languagecode="1033" description="Resolve" />
+    </steplabels>
+    <steplabels id="{ea4dbee0-9094-4609-91a6-5fb5f2d6b74e}">
+      <label languagecode="1033" description="Resolution Type" />
+    </steplabels>
+    <steplabels id="{80d7c02e-cff5-429f-9b26-bc85141b213a}">
+      <label languagecode="1033" description="Resolution Notes" />
+    </steplabels>
+    <steplabels id="{35a97e68-2ed1-4288-a87f-ab711c8275ff}">
+      <label languagecode="1033" description="Resolved On" />
+    </steplabels>
+  </labels>
+</Workflow>

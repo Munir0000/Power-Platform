@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>cr_servicedesk</UniqueName>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <WebResourceId>9e8d953f-f6c0-f111-aaaf-002248db5e97</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="cr_asset" />
+    <AppModuleComponent type="1" schemaName="cr_case" />
+    <AppModuleComponent type="1" schemaName="cr_site" />
+    <AppModuleComponent type="26" id="{7b8fc58b-d1d5-400f-9419-25f21626e6ae}" />
+    <AppModuleComponent type="26" id="{e7c7543a-8280-408e-b26f-4fe573ca308e}" />
+    <AppModuleComponent type="26" id="{d6e5b08a-829a-48a5-b4a6-54effa38a6cb}" />
+    <AppModuleComponent type="26" id="{999cd14d-256d-40f1-94bb-5b59d692f4fd}" />
+    <AppModuleComponent type="26" id="{2257ea3e-3915-4427-b750-67cfc4edc4cb}" />
+    <AppModuleComponent type="26" id="{e00cae85-5272-4d03-9da1-6dd2c805c234}" />
+    <AppModuleComponent type="26" id="{797fe906-36cd-417d-b407-7687a1e9f924}" />
+    <AppModuleComponent type="26" id="{13556144-5b3f-4ee8-8a1a-98fdf1d1c113}" />
+    <AppModuleComponent type="26" id="{6b7bd6b4-46ca-4485-988e-d7179e1ed42b}" />
+    <AppModuleComponent type="26" id="{e5107c15-3de1-4534-acd2-ee5adc179de5}" />
+    <AppModuleComponent type="26" id="{5bd26c7e-79da-45c2-924c-ee959268300d}" />
+    <AppModuleComponent type="59" id="{9205d2a2-5ebc-4002-98ba-87c7fee02913}" />
+    <AppModuleComponent type="60" id="{b664c7bf-7ddb-4152-9121-274c36980e60}" />
+    <AppModuleComponent type="60" id="{6ece0d71-af98-4b90-ad37-3179a048b7b9}" />
+    <AppModuleComponent type="60" id="{7afa19cf-34e8-47e0-aea8-a02539e09277}" />
+    <AppModuleComponent type="60" id="{07bc77b5-23e1-4c2e-9e17-f18e30503e4c}" />
+    <AppModuleComponent type="62" schemaName="cr_servicedesk" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{43cf3a53-f6c0-f111-aaaf-002248db5e97}" />
+    <Role id="{0f405e59-f6c0-f111-aaaf-002248db5e97}" />
+    <Role id="{2ecf3a53-f6c0-f111-aaaf-002248db5e97}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Service Desk" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Log, triage, work and resolve internal service cases against sites and assets." languagecode="1033" />
+  </Descriptions>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+    <appsetting settingdefinitionid.uniquename="HeaderAndNavigationRefresh">
+      <iscustomizable>1</iscustomizable>
+      <value>2</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

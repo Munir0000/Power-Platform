@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<visualization xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedqueryvisualizationid>{15016610-96C1-F111-AAAF-002248DB5E97}</savedqueryvisualizationid>
+  <datadescription>
+    <datadefinition>
+      <fetchcollection>
+        <fetch mapping="logical" aggregate="true">
+          <entity name="cr_case">
+            <attribute alias="agg_0" name="cr_caseid" aggregate="count" />
+            <attribute alias="grp_0" name="statuscode" groupby="true" />
+          </entity>
+        </fetch>
+      </fetchcollection>
+      <categorycollection>
+        <category alias="grp_0">
+          <measurecollection>
+            <measure alias="agg_0" />
+          </measurecollection>
+        </category>
+      </categorycollection>
+    </datadefinition>
+  </datadescription>
+  <presentationdescription>
+    <Chart Palette="BrightPastel">
+      <Series>
+        <Series ChartType="Pie" ChartArea="Default" IsValueShownAsLabel="true" />
+      </Series>
+      <ChartAreas>
+        <ChartArea Name="Default" />
+      </ChartAreas>
+      <Legends>
+        <Legend Name="Default" />
+      </Legends>
+    </Chart>
+  </presentationdescription>
+  <isdefault>0</isdefault>
+  <LocalizedNames>
+    <LocalizedName description="Cases by Status Reason" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="How the case workload splits across status reasons." languagecode="1033" />
+  </Descriptions>
+  <IsCustomizable>1</IsCustomizable>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CanBeDeleted>1</CanBeDeleted>
+</visualization>

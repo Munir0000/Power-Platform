@@ -1,0 +1,46 @@
+{
+  "environmentUrl": "https://munirdevelopment.crm17.dynamics.com",
+  "tables": [
+    {
+      "logicalName": "cr_case",
+      "displayName": "Case",
+      "status": "modified",
+      "columns": [
+        { "logicalName": "cr_casetitle", "type": "String" },
+        { "logicalName": "cr_casenumber", "type": "String" },
+        { "logicalName": "cr_description", "type": "Memo" },
+        { "logicalName": "cr_category", "type": "Picklist" },
+        { "logicalName": "cr_priority", "type": "Picklist" },
+        { "logicalName": "cr_resolutiontype", "type": "Picklist" },
+        { "logicalName": "cr_resolutionnotes", "type": "Memo" },
+        { "logicalName": "cr_customeraccount", "type": "Lookup" },
+        { "logicalName": "cr_customercontact", "type": "Lookup" },
+        { "logicalName": "cr_origin", "type": "Picklist" }
+      ]
+    },
+    {
+      "logicalName": "cr_casecomment",
+      "displayName": "Case Comment",
+      "status": "new",
+      "columns": [
+        { "logicalName": "cr_commenttitle", "type": "String" },
+        { "logicalName": "cr_comment", "type": "Memo" },
+        { "logicalName": "cr_case", "type": "Lookup" },
+        { "logicalName": "cr_authorcontact", "type": "Lookup" },
+        { "logicalName": "cr_authortype", "type": "Picklist" }
+      ]
+    },
+    {
+      "logicalName": "account",
+      "displayName": "Account",
+      "status": "reused",
+      "columns": []
+    },
+    {
+      "logicalName": "contact",
+      "displayName": "Contact",
+      "status": "reused",
+      "columns": []
+    }
+  ]
+}

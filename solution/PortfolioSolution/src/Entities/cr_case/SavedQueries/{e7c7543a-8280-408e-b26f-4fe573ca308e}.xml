@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{e7c7543a-8280-408e-b26f-4fe573ca308e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cr_casenumber" select="1" icon="1" preview="1">
+        <row name="result" id="cr_caseid">
+          <cell name="cr_casenumber" width="100" />
+          <cell name="cr_casetitle" width="100" />
+          <cell name="cr_category" width="100" />
+          <cell name="cr_resolutiontype" width="100" />
+          <cell name="cr_resolvedon" width="100" />
+          <cell name="ownerid" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cr_case">
+          <attribute name="cr_casenumber" />
+          <attribute name="cr_casetitle" />
+          <attribute name="cr_category" />
+          <attribute name="cr_resolutiontype" />
+          <attribute name="cr_resolvedon" />
+          <attribute name="ownerid" />
+          <order attribute="cr_resolvedon" descending="true" />
+          <filter type="and">
+            <condition attribute="statuscode" operator="eq" value="2" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Resolved Cases" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Cases closed with the Resolved status reason, for review and reporting." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

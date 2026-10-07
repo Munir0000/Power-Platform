@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{77f698be-cdc0-4947-8882-617c004365ff}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="0153c1d6-1859-4a10-8017-7811d7a295a4" name="tab_0" expanded="true" visible="true">
+          <labels>
+            <label description="Asset" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="808235eb-27d2-48b0-89ae-9063e4255284" name="section_0_0" showlabel="true" visible="true" columns="1">
+                  <labels>
+                    <label description="Asset" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="75be3c1b-b759-4857-bdbd-465ff422e47c" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Asset Tag" languagecode="1033" />
+                        </labels>
+                        <control id="e3d9a170-700a-45d6-9867-334e2bde4d09" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr_assettag" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="cc38611e-0436-4f56-a5b8-3a1c02b93210" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="4501262d-2c88-4294-894b-cd01e61fe6e1" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr_status" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="b3fcf33f-5c28-4296-9075-b468b8041dc8" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Condition Rating" languagecode="1033" />
+                        </labels>
+                        <control id="2dde5220-0199-4ef5-a10f-5025cf58c2b4" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cr_conditionrating" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Asset Quick View" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Read-only asset card (tag, status, condition) embedded on the Case form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

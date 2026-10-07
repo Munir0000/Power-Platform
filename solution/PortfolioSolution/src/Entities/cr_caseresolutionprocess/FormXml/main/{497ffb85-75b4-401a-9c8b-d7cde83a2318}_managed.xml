@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{497ffb85-75b4-401a-9c8b-d7cde83a2318}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{c47fe3a4-912e-45e6-a8a0-83a197205b04}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{2d40af94-ba41-4859-b413-71b317428f98}">
+          <labels>
+            <label description="Identify" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{fc679df8-3946-6a68-92ba-a30fc46eadfa}" name="StageStep3_section1" labelid="{7254b658-fc2e-4c76-b161-bdefc70b6d4e}">
+                  <labels>
+                    <label description="Identify" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{84102cc7-08a1-42ce-9ef0-7eab33af4cae}" showlabel="true" visible="true" labelid="{9a1aeba8-59aa-4a4f-aefa-75968a00db53}">
+                        <labels>
+                          <label description="Category" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_category" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="cr_category" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{90ffb790-f63c-44f5-94b1-80f848a27335}" showlabel="true" visible="true" labelid="{a8d3f442-d80e-4809-9e1d-3996fc1d580c}">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_priority" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="cr_priority" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e1353dff-b710-4e81-a433-a55a249fc12b}" showlabel="true" visible="true" labelid="{ae3b4113-580d-4956-96d0-d76649648dc9}">
+                        <labels>
+                          <label description="Site" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_site" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="cr_site" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1c4710da-b2f0-411d-ab1f-f4319ce093f2}" showlabel="true" visible="true" labelid="{1a54ef0c-226d-45f8-8795-180d6e53d90a}">
+                        <labels>
+                          <label description="Asset" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_asset" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="cr_asset" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{5c7e6b0c-3f5e-4f1e-ad05-71745285c740}" name="StageStep13" locklevel="0" expanded="true" visible="false" labelid="{e9cc4c07-e487-45b7-a882-d3a36b5f8578}">
+          <labels>
+            <label description="Approve " languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{9f20b560-9ea9-1201-c659-72ba06984c3e}" name="StageStep13_section1" labelid="{dae866fc-7c54-40b0-9f5c-8b3c10b61902}">
+                  <labels>
+                    <label description="Approve " languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{80e21c17-ef79-4731-be01-7909a9c31c1c}" showlabel="true" visible="true" labelid="{515bd037-6b3b-491b-b0bd-fcbcc1438981}">
+                        <labels>
+                          <label description="Access Approved" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_accessapproved" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="cr_accessapproved" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="true" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{12d13610-7e89-4c97-a0bb-fe558cde6ed6}" name="StageStep17" locklevel="0" expanded="true" visible="false" labelid="{c7fa5381-4c6c-44cd-89ef-d3a5a90f9801}">
+          <labels>
+            <label description="Diagnose " languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{7d25f0af-dc94-6e1e-fdc9-b29441c58e7f}" name="StageStep17_section1" labelid="{ab280b53-3d50-4941-b653-4ba768c1f61c}">
+                  <labels>
+                    <label description="Diagnose " languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4a4af282-4255-41ea-8a0d-769a38eb0d3e}" showlabel="true" visible="true" labelid="{8ccf887a-9c51-40fd-b42b-1b3619e36fb7}">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_description" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="cr_description" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{725b93ed-6d0a-4b52-a118-68bad333c80f}" showlabel="true" visible="true" labelid="{89c19534-d162-42fc-ab85-23dc491542b1}">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_duedate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="cr_duedate" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{04685b0f-b9a7-42cf-960e-54bf0e89a0ae}" name="StageStep23" locklevel="0" expanded="true" visible="false" labelid="{13429abd-6d14-4458-8cfe-a70e2bad436d}">
+          <labels>
+            <label description="Resolve" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{98255856-1cf5-4aae-0f86-26a67ad8dd0c}" name="StageStep23_section1" labelid="{bf46150a-72d7-48d8-ada5-15e4313c4e6d}">
+                  <labels>
+                    <label description="Resolve" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ea4dbee0-9094-4609-91a6-5fb5f2d6b74e}" showlabel="true" visible="true" labelid="{23ca497f-0b34-4ba2-86c4-c128133586fb}">
+                        <labels>
+                          <label description="Resolution Type" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_resolutiontype" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="cr_resolutiontype" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{80d7c02e-cff5-429f-9b26-bc85141b213a}" showlabel="true" visible="true" labelid="{3dca6da4-f90f-4e7b-9071-1f65604734f5}">
+                        <labels>
+                          <label description="Resolution Notes" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_resolutionnotes" classid="{e0dece4b-6fc8-4a8f-a065-082708572369}" datafieldname="cr_resolutionnotes" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{35a97e68-2ed1-4288-a87f-ab711c8275ff}" showlabel="true" visible="true" labelid="{5498fd79-c59b-459d-9781-24ce7b6f4c3e}">
+                        <labels>
+                          <label description="Resolved On" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_cr_case_cr_caseresolutionprocess:cr_resolvedon" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="cr_resolvedon" relationship="bpf_cr_case_cr_caseresolutionprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

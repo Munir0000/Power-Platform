@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b664c7bf-7ddb-4152-9121-274c36980e60}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="12a48cf6-07f5-4653-a1b3-af2158a672bb" name="tab_0" expanded="true" visible="true">
+          <labels>
+            <label description="Summary" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="7a9726a6-1559-4f10-9b38-077c6413610f" name="section_0_0" showlabel="true" visible="true" columns="11">
+                  <labels>
+                    <label description="Case" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="79fbb210-a259-4aea-9880-1799e4990b81" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Title" languagecode="1033" />
+                        </labels>
+                        <control id="5f201ac2-a001-43db-9453-622babe8f876" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr_casetitle" disabled="false" isrequired="true" />
+                      </cell>
+                      <cell id="08648a76-1d39-4092-bc28-d4b7d17e8424" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Number" languagecode="1033" />
+                        </labels>
+                        <control id="e08756d4-e1ad-400b-9e82-6529cce7b896" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr_casenumber" disabled="true" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="01a6b152-500c-4b14-b2de-66eb61f7c5fc" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Category" languagecode="1033" />
+                        </labels>
+                        <control id="18036907-3788-49d0-aca3-00ccffff1657" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr_category" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="feb06481-7bb6-4738-9723-8dabca8458c4" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="28223e39-3f76-49e3-95aa-0218718b22a4" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr_priority" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="b1b211af-503c-4e0a-9f1e-4bfa7b4b5fb5" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Requested By" languagecode="1033" />
+                        </labels>
+                        <control id="71ab62cd-3f05-4331-9842-9c886ef052d9" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cr_requestedby" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="4753bc7a-9ee8-4235-b2ba-06934fc8a7fe" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Due Date" languagecode="1033" />
+                        </labels>
+                        <control id="e421201d-eb49-4b00-9890-d521f28398c7" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cr_duedate" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="01777fc9-f786-48b1-98df-9ff12726d8df" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Escalated" languagecode="1033" />
+                        </labels>
+                        <control id="f36b7c3d-f60e-41e0-b100-f4beac3594bd" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="cr_escalated" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="90170ac5-0078-4ea9-85fc-9ac4346fd99c" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Access Approved" languagecode="1033" />
+                        </labels>
+                        <control id="a260b911-201f-45f1-9790-d1d2cc760cd7" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="cr_accessapproved" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="14808b20-ad83-42cb-a511-ab2444c2215b" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Asset Details" languagecode="1033" />
+                        </labels>
+                        <control id="3841734f-8214-49bb-816f-b24c8e2eb62c" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="cr_asset" disabled="false" isrequired="false">
+                          <parameters>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="cr_asset"&gt;77f698be-cdc0-4947-8882-617c004365ff&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                            <ControlMode>Edit</ControlMode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section id="9df4aaeb-6d40-49e3-beef-a5ae0715c1af" name="section_0_1" showlabel="true" visible="true" columns="1">
+                  <labels>
+                    <label description="Description" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="d20ade76-000f-47f7-a8a4-aef94e49aea1" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="28c585b2-f47a-4ef2-b200-7cc0b8c38163" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cr_description" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section id="85a82557-1100-4e1b-8932-cbfd81e5486d" name="section_0_2" showlabel="true" visible="true" columns="11">
+                  <labels>
+                    <label description="Location &amp; Asset" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="4a8ee4c3-3d40-4d57-a715-18b0aa314f9a" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Site" languagecode="1033" />
+                        </labels>
+                        <control id="87e346da-75eb-408c-9709-c08ae40c1644" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cr_site" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="de787979-c50f-4a76-9370-e5f977fb167e" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Asset" languagecode="1033" />
+                        </labels>
+                        <control id="37b9ef33-2b3e-49aa-a822-93082564931d" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cr_asset" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="e7c88259-fe33-4dee-b3f3-ea5855dcde2c" name="tab_1" expanded="true" visible="true">
+          <labels>
+            <label description="Resolution" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="adb14e3b-ab1b-4972-bcae-1e7efafe58b0" name="section_1_0" showlabel="true" visible="true" columns="11">
+                  <labels>
+                    <label description="Resolution" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="d8d64c56-e851-46c6-bc96-b3b2f8488231" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Resolution Type" languagecode="1033" />
+                        </labels>
+                        <control id="20074cc0-72f8-4252-8172-f1041df2c5c8" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr_resolutiontype" disabled="false" isrequired="false" />
+                      </cell>
+                      <cell id="c17ea3ce-9f91-48b3-a384-1862124ac854" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Resolved On" languagecode="1033" />
+                        </labels>
+                        <control id="bd40e9ce-c282-4478-bd2c-b4cf1fc287b9" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cr_resolvedon" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section id="9d0e41ba-e23a-4351-a3f4-c54406f6b1eb" name="section_1_1" showlabel="true" visible="true" columns="1">
+                  <labels>
+                    <label description="Resolution Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="a6234497-1678-4581-a89f-bd3545c3a3fc" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Resolution Notes" languagecode="1033" />
+                        </labels>
+                        <control id="1f97a31b-73ee-4b08-8dab-b6a1eb971e40" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cr_resolutionnotes" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="7cf37e9b-9f66-4c8d-8f03-473d77aa2036" name="tab_2" expanded="true" visible="true">
+          <labels>
+            <label description="Internal" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="ebda8118-5c12-4062-82b3-6254f0bfa8f7" name="section_2_0" showlabel="true" visible="true" columns="1">
+                  <labels>
+                    <label description="Internal" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="327d2c78-4d5b-410c-9040-1329c908873d" showlabel="true" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Internal Notes" languagecode="1033" />
+                        </labels>
+                        <control id="9759bb53-bb14-4fd6-9edd-d9398971c464" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cr_internalnotes" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab id="f04ae5a6-8acb-4375-b6df-ead353866c6e" name="tab_3" expanded="true" visible="true">
+          <labels>
+            <label description="Timeline" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section id="d869566b-731b-4a36-a0bc-8c0b80f57f84" name="section_3_0" showlabel="true" visible="true" columns="1">
+                  <labels>
+                    <label description="Timeline" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="eadcf595-71b9-44c2-accf-908b5cd1ccd5" showlabel="false" visible="true" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="5c03a686-752b-470c-9d27-6ef076d4d908" classid="{06375649-C143-495E-A496-C962E5B4488E}" disabled="false" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{170e97de-c094-491c-b09a-47c8fc4657f6}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{3a2bd381-abae-455e-b02e-a13b23ce38bd}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{838234cf-7eb1-49e1-8945-af9de3924456}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bd6b6688-3b6c-46ee-a0a7-9880049463ec}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{3613894d-3f69-4e3f-84aa-3ce145c8f341}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{711224ee-396a-49fe-8e76-436cfe15ed65}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{18e31002-4ecf-4e09-8de6-008f45f80155}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{4eb5ac1a-ae1c-42cd-aa9b-ab50d82a906e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Case" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="The working case record: intake summary, resolution, agent-only notes and timeline." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

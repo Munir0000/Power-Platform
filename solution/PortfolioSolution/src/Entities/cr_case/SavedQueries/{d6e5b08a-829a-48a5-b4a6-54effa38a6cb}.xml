@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{d6e5b08a-829a-48a5-b4a6-54effa38a6cb}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cr_casetitle" select="1" icon="1" preview="1">
+        <row name="result" id="cr_caseid">
+          <cell name="cr_casetitle" width="300" />
+          <cell name="cr_casenumber" width="150" />
+          <cell name="cr_category" width="150" />
+          <cell name="cr_priority" width="150" />
+          <cell name="cr_site" width="150" />
+          <cell name="cr_asset" width="150" />
+          <cell name="cr_requestedby" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cr_case">
+          <attribute name="cr_caseid" />
+          <attribute name="cr_casetitle" />
+          <attribute name="cr_casenumber" />
+          <attribute name="cr_category" />
+          <attribute name="cr_priority" />
+          <attribute name="cr_site" />
+          <attribute name="cr_asset" />
+          <attribute name="cr_requestedby" />
+          <order attribute="cr_casetitle" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Cases" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

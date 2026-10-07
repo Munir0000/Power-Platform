@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dashboard xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <LocalizedNames>
+    <LocalizedName description="Case Charts" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Service-area chart view of the case workload." languagecode="1033" />
+  </Descriptions>
+  <FormId>{07bc77b5-23e1-4c2e-9e17-f18e30503e4c}</FormId>
+  <IsCustomizable>1</IsCustomizable>
+  <IsDefault>0</IsDefault>
+  <FormXml>
+    <forms type="dashboard">
+      <form>
+        <tabs>
+          <tab id="{30d6c8c9-925f-406f-bcfb-e158bfe800f8}" name="General" showlabel="true" expanded="true" verticallayout="true">
+            <labels>
+              <label description="" languagecode="1033" />
+            </labels>
+            <columns>
+              <column width="100%">
+                <sections>
+                  <section id="{c987a7dc-3d09-4e09-b007-d4927e1ccd89}" name="Section 1" showlabel="false" columns="2">
+                    <labels>
+                      <label description="" languagecode="1033" />
+                    </labels>
+                    <rows>
+                      <row>
+                        <cell id="{fe90b054-3992-4f27-bb08-e4beb39a05d8}" colspan="1" rowspan="12" showlabel="true">
+                          <labels>
+                            <label description="Cases by Priority" languagecode="1033" />
+                          </labels>
+                          <control id="{d439bd01-9415-4092-ba0a-8e01b9419fc1}" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                            <parameters>
+                              <TargetEntityType>cr_case</TargetEntityType>
+                              <ViewId>e00cae85-5272-4d03-9da1-6dd2c805c234</ViewId>
+                              <VisualizationId>9205d2a2-5ebc-4002-98ba-87c7fee02913</VisualizationId>
+                              <ChartGridMode>Chart</ChartGridMode>
+                            </parameters>
+                          </control>
+                        </cell>
+                        <cell id="{6b0f2d1e-3c4a-4e8b-9a7d-1f2e3d4c5b6a}" colspan="1" rowspan="12" showlabel="true">
+                          <labels>
+                            <label description="Cases by Status Reason" languagecode="1033" />
+                          </labels>
+                          <control id="{8c1e7a52-4d3b-4f6a-b2c9-0e1d2f3a4b5c}" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                            <parameters>
+                              <TargetEntityType>cr_case</TargetEntityType>
+                              <ViewId>e00cae85-5272-4d03-9da1-6dd2c805c234</ViewId>
+                              <VisualizationId>15016610-96c1-f111-aaaf-002248db5e97</VisualizationId>
+                              <ChartGridMode>Chart</ChartGridMode>
+                            </parameters>
+                          </control>
+                        </cell>
+                      </row>
+                    </rows>
+                  </section>
+                </sections>
+              </column>
+            </columns>
+          </tab>
+        </tabs>
+      </form>
+    </forms>
+  </FormXml>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsTabletEnabled>0</IsTabletEnabled>
+</Dashboard>
