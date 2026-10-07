@@ -1,0 +1,4 @@
+description: Set whether the footer web template is output cached.
+id: c14353f3-a5d2-45c7-b0bc-b76522465484
+name: Footer/OutputCache/Enabled
+value: True

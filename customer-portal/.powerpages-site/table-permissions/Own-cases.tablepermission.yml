@@ -1,0 +1,13 @@
+adx_entitypermission_webrole:
+- 73319845-5b55-4f31-aefd-5cdc3fc50b76
+append: true
+appendto: true
+contactrelationship: cr_contact_cr_case_customercontact
+create: true
+delete: false
+entitylogicalname: cr_case
+entityname: Own cases
+id: b1e3fe78-4bcf-4fa5-b647-c36aa2613c20
+read: true
+scope: 756150001
+write: false

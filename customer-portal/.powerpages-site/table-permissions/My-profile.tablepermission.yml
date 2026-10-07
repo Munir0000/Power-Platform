@@ -1,0 +1,12 @@
+adx_entitypermission_webrole:
+- dab7990b-0b1b-4492-8116-234d13349986
+append: false
+appendto: true
+create: false
+delete: false
+entitylogicalname: contact
+entityname: My profile
+id: 317c6f3d-1704-452f-85bf-68b94b228d4a
+read: true
+scope: 756150004
+write: false

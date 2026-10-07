@@ -1,0 +1,4 @@
+description: Read the signed-in contact's company only
+id: 620103e2-c808-41a9-8599-355ac33b0b33
+name: Webapi/contact/fields
+value: _parentcustomerid_value

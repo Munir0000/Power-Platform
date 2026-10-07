@@ -1,0 +1,4 @@
+description: Allow first sign-in via Entra ID to link a pre-created contact
+id: 51917a95-395e-4c08-b9fa-912b2bc99767
+name: Authentication/OpenIdConnect/AzureAD/RegistrationEnabled
+value: true

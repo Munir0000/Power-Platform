@@ -1,0 +1,4 @@
+description: Link Entra ID sign-ins to pre-created contacts by email (single tenant)
+id: 3d26fee1-9eee-4b0d-973f-464b93bbd759
+name: Authentication/OpenIdConnect/AzureAD/AllowContactMappingWithEmail
+value: true

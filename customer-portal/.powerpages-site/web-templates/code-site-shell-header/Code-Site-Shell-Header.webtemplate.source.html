@@ -1,0 +1,22 @@
+<div/>
+<script>
+  // Code Site Shell Header: moves visitors off server-rendered auth pages back into the SPA.
+  // Separate from "Header" because pac pages upload-code-site resets that template on every upload.
+  (function () {
+    var path = window.location.pathname.toLowerCase();
+    var search = window.location.search;
+    var home = window.location.origin + '/';
+    if (path === '/signin') {
+      window.location.replace(home);
+      return;
+    }
+    if (path === '/account/login/externalauthenticationfailed') {
+      window.location.replace(home + (/message=access_denied/i.test(search) ? '?message=access_denied' : '?message=external_auth_failed'));
+      return;
+    }
+    // Unknown users (no pre-provisioned contact) are sent to registration; registration is closed.
+    if (path === '/register' || path === '/account/login/register' || path === '/account/login/externallogincallback') {
+      window.location.replace(home + '?message=no_access');
+    }
+  })();
+</script>

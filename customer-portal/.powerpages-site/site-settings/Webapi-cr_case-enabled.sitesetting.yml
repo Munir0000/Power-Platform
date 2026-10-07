@@ -1,0 +1,4 @@
+description: Enable Web API access for cr_case
+id: b34d9ac9-f1dd-49a9-a8aa-0fd7c8e75862
+name: Webapi/cr_case/enabled
+value: true

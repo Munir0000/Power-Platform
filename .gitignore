@@ -20,3 +20,5 @@ solution/**/obj/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+# Browser automation output (screenshots, snapshots)
+.playwright-mcp/

@@ -1,0 +1,13 @@
+accountrelationship: cr_account_cr_case_customeraccount
+adx_entitypermission_webrole:
+- 4e58b128-a861-41e3-9fa3-bab4aebdc676
+append: true
+appendto: true
+create: true
+delete: false
+entitylogicalname: cr_case
+entityname: Company cases
+id: e1e975c3-4106-46d8-8aed-71c52696323b
+read: true
+scope: 756150002
+write: false

@@ -1,0 +1,14 @@
+adx_entitypermission_webrole:
+- 4e58b128-a861-41e3-9fa3-bab4aebdc676
+append: true
+appendto: false
+create: true
+delete: false
+entitylogicalname: cr_casecomment
+entityname: Company case comments
+id: 391360fb-4b2e-480a-8078-1bd215ea403c
+parententitypermission: e1e975c3-4106-46d8-8aed-71c52696323b
+parentrelationship: cr_cr_case_cr_casecomment_case
+read: true
+scope: 756150003
+write: false

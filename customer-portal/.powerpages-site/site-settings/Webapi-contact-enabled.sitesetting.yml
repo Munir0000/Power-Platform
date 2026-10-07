@@ -1,0 +1,4 @@
+description: Enable Web API access for contact (own profile company lookup)
+id: 8d3b7f77-9555-4d58-89e9-43769bb17a41
+name: Webapi/contact/enabled
+value: true

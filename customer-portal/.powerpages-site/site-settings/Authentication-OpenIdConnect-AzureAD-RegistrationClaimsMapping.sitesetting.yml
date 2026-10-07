@@ -1,0 +1,4 @@
+description: Map Entra ID claims to contact fields on first sign-in (UPN as email; workforce v1.0 tokens lack the email claim)
+id: 6adb0698-9735-47a6-babf-85d7c1dd70e1
+name: Authentication/OpenIdConnect/AzureAD/RegistrationClaimsMapping
+value: "firstname=given_name,lastname=family_name,emailaddress1=upn"

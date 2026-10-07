@@ -1,0 +1,4 @@
+description: Enables or disables Azure AD as an external identity provider. By default, it is set to true.
+id: 9dc17ac1-b422-4ef8-a0dd-5e0ff9ebb2a5
+name: Authentication/Registration/AzureADLoginEnabled
+value: true

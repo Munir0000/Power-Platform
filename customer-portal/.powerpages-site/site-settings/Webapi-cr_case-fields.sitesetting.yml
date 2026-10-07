@@ -1,0 +1,4 @@
+description: Explicit cr_case columns exposed to the Customer Portal
+id: 3edac343-c8b0-4654-8ee4-944551aa909b
+name: Webapi/cr_case/fields
+value: "_cr_customeraccount_value,_cr_customercontact_value,cr_CustomerAccount,cr_CustomerContact,cr_casenumber,cr_caseid,cr_casetitle,cr_category,cr_description,cr_origin,cr_priority,cr_resolutionnotes,cr_resolutiontype,createdon,statuscode"

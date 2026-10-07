@@ -1,0 +1,4 @@
+description: Keep contact name and email in sync with Entra ID on every sign-in
+id: 31388a15-a9e8-48a3-a504-0f9be6eccc35
+name: Authentication/OpenIdConnect/AzureAD/LoginClaimsMapping
+value: "firstname=given_name,lastname=family_name,emailaddress1=upn"

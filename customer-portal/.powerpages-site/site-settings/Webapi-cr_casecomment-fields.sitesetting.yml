@@ -1,0 +1,4 @@
+description: Explicit cr_casecomment columns exposed to the Customer Portal
+id: af7b12aa-dfd8-413f-9805-5262d173fb48
+name: Webapi/cr_casecomment/fields
+value: "_cr_authorcontact_value,_cr_case_value,cr_AuthorContact,cr_Case,cr_authortype,cr_casecommentid,cr_comment,cr_commenttitle,createdon"

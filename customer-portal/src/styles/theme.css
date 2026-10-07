@@ -1,0 +1,247 @@
+/*
+ * Customer Portal design tokens: the single source for colour, type,
+ * space, shape, elevation and motion. Components consume tokens only.
+ */
+:root {
+  /* Colour roles */
+  --color-bg: #f6f7fa;
+  --color-surface: #ffffff;
+  --color-surface-strong: #eef1f8;
+  --color-text: #0b1e4a;
+  --color-text-muted: #4a5672;
+  --color-border: #dde2ec;
+  --color-border-strong: #8792a8;
+  --color-primary: #0b1e4a;
+  --color-primary-hover: #16306b;
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: #c9d3ec;
+  --color-accent: #5b2ba6;
+  --color-teal: #0e7490;
+  --color-teal-tint: #eaf4f7;
+  --color-focus: #0e7490;
+  --color-success: #166534;
+  --color-warning: #8a4600;
+  --color-danger: #b42318;
+  --color-danger-tint: #fdeceb;
+  --color-selection: #d9cdf0;
+  --color-placeholder: #6b7590;        /* 4.59:1 on white fields */
+  --color-row-hover: #fafbfd;
+  --color-on-dark-hover: #eef1fb;
+  --color-resolution-bg: #f3faf5;
+  --bubble-customer-border: #b9c2d6;
+  --bubble-agent-border: #c4e0e8;
+  --skeleton-base: #e9edf4;
+  --skeleton-highlight: #f4f6fa;
+
+  /* Status reason pills (text on fill, all >= 6:1) */
+  --status-new-fg: #5b2ba6;
+  --status-new-bg: #f1ecfa;
+  --status-progress-fg: #0b5f76;
+  --status-progress-bg: #e3f2f6;
+  --status-hold-fg: #475467;
+  --status-hold-bg: #eef0f4;
+  --status-waiting-fg: #8a4600;
+  --status-waiting-bg: #fff1dc;
+  --status-resolved-fg: #166534;
+  --status-resolved-bg: #e6f4ea;
+  --status-cancelled-fg: #475467;
+
+  /* Priority chips */
+  --priority-low-fg: #475467;
+  --priority-normal-fg: #0b1e4a;
+  --priority-normal-bg: #eef1f8;
+  --priority-high-fg: #9a3412;
+  --priority-high-bg: #fdede3;
+  --priority-critical-fg: #ffffff;
+  --priority-critical-bg: #b42318;
+
+  /* Gradient: home hero and the thin accent rule only */
+  --gradient-hero:
+    radial-gradient(120% 90% at 100% 0%, rgb(14 116 144 / 0.45) 0%, rgb(14 116 144 / 0) 55%),
+    linear-gradient(135deg, #0b1e4a 0%, #21246f 48%, #5b2ba6 100%);
+  --gradient-accent: linear-gradient(90deg, #0e7490 0%, #5b2ba6 100%);
+
+  /* Type: one family, Public Sans */
+  --font-body: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-h3: 1.375rem;    /* 22px */
+  --text-h2: clamp(1.5rem, 1.25rem + 1vw, 1.75rem);   /* 24-28px */
+  --text-h1: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); /* 28-36px */
+  --text-hero: clamp(2.125rem, 1.4rem + 3vw, 3rem);   /* 34-48px */
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+  --tracking-tight: -0.015em;
+
+  /* Space: 4px base, 8px armature */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2rem);
+
+  /* Layout */
+  --container: 1120px;
+  --container-form: 640px;
+  --measure: 68ch;
+  --header-height: 4rem;
+  --tap-target: 2.75rem; /* 44px */
+
+  /* Shape */
+  --radius-chip: 4px;
+  --radius-control: 8px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+  --radius-pill: 999px;
+
+  /* Elevation: tinted, offset, soft */
+  --shadow-card: 0 1px 2px rgb(11 30 74 / 0.06), 0 4px 12px -6px rgb(11 30 74 / 0.12);
+  --shadow-raised: 0 12px 32px -12px rgb(11 30 74 / 0.28), 0 2px 6px rgb(11 30 74 / 0.08);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 120ms;
+  --duration-hover: 120ms;
+  --duration-enter: 180ms;
+  --duration-toast-in: 220ms;
+  --duration-toast-out: 160ms;
+  --rise: 4px;
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  scrollbar-color: var(--color-border-strong) var(--color-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-selection);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  font-weight: 700;
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); font-weight: 650; }
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-teal);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* iOS zooms into inputs under 16px; keep them at 16px */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+textarea {
+  caret-color: var(--color-teal);
+}
+
+button,
+a,
+[role='button'],
+[role='switch'],
+[role='combobox'] {
+  touch-action: manipulation;
+}
+
+button,
+[role='button'],
+[role='switch'],
+[role='combobox'] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Motion is fully disabled under reduced motion, as the brief requires */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

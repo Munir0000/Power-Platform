@@ -1,0 +1,4 @@
+description: Enable Web API access for cr_casecomment
+id: f60f0b41-17b4-4bb7-8a82-466b78b28faf
+name: Webapi/cr_casecomment/enabled
+value: true
