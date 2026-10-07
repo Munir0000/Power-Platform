@@ -1,0 +1,752 @@
+{
+  "solution": {
+    "uniqueName": "PortfolioSolution",
+    "displayName": "Portfolio Solution",
+    "publisherPrefix": "cr"
+  },
+  "app": {
+    "name": "Service Desk",
+    "description": "Log, triage, work and resolve internal service cases against sites and assets."
+  },
+  "globalChoices": [
+    {
+      "name": "cr_casecategory",
+      "displayName": "Case Category",
+      "description": "What kind of problem a case is; drives the asset-required and access-approval rules.",
+      "options": [
+        "Hardware Fault",
+        "Software",
+        "Facilities",
+        "Access Request",
+        "Other"
+      ]
+    },
+    {
+      "name": "cr_casepriority",
+      "displayName": "Case Priority",
+      "description": "How urgently a case needs attention; Critical auto-escalates.",
+      "options": [
+        "Low",
+        "Normal",
+        "High",
+        "Critical"
+      ]
+    },
+    {
+      "name": "cr_resolutiontype",
+      "displayName": "Resolution Type",
+      "description": "How a case was closed out; once set, resolution notes become required.",
+      "options": [
+        "Fixed",
+        "Replaced",
+        "Workaround",
+        "No Fault Found"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "schemaName": "cr_site",
+      "displayName": "Site",
+      "pluralName": "Sites",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "cr_sitename",
+        "displayName": "Site Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "cr_asset",
+      "displayName": "Asset",
+      "pluralName": "Assets",
+      "existing": true,
+      "primaryAttribute": {
+        "schemaName": "cr_assetname",
+        "displayName": "Asset Name"
+      },
+      "columns": []
+    },
+    {
+      "schemaName": "cr_case",
+      "displayName": "Case",
+      "pluralName": "Cases",
+      "hasNotes": true,
+      "description": "An internal service request or fault report, tracked from intake through resolution against a site and, where relevant, an asset.",
+      "primaryAttribute": {
+        "schemaName": "cr_casetitle",
+        "displayName": "Case Title",
+        "description": "Short summary of the problem as the requester describes it."
+      },
+      "columns": [
+        {
+          "schemaName": "cr_casenumber",
+          "displayName": "Case Number",
+          "type": "AutoNumber",
+          "autoNumberFormat": "CASE-{SEQNUM:5}",
+          "description": "System-generated case reference quoted in conversations with the requester."
+        },
+        {
+          "schemaName": "cr_description",
+          "displayName": "Description",
+          "type": "Memo",
+          "description": "Full description of the problem, symptoms and steps already tried."
+        },
+        {
+          "schemaName": "cr_category",
+          "displayName": "Category",
+          "type": "Choice",
+          "globalChoice": "cr_casecategory",
+          "description": "Problem type; Hardware Fault requires an asset, Access Request surfaces the approval flag."
+        },
+        {
+          "schemaName": "cr_priority",
+          "displayName": "Priority",
+          "type": "Choice",
+          "globalChoice": "cr_casepriority",
+          "description": "Urgency used to order the queue; Critical sets Escalated automatically."
+        },
+        {
+          "schemaName": "cr_duedate",
+          "displayName": "Due Date",
+          "type": "DateTime",
+          "dateFormat": "DateAndTime",
+          "description": "When the case should be resolved by; secondary sort of the active queue."
+        },
+        {
+          "schemaName": "cr_escalated",
+          "displayName": "Escalated",
+          "type": "Boolean",
+          "defaultValue": false,
+          "description": "Flags cases needing management attention; set automatically for Critical priority."
+        },
+        {
+          "schemaName": "cr_accessapproved",
+          "displayName": "Access Approved",
+          "type": "Boolean",
+          "description": "Approval gate for Access Request cases; only shown when Category is Access Request."
+        },
+        {
+          "schemaName": "cr_resolutiontype",
+          "displayName": "Resolution Type",
+          "type": "Choice",
+          "globalChoice": "cr_resolutiontype",
+          "description": "How the case was resolved; setting it makes Resolution Notes required."
+        },
+        {
+          "schemaName": "cr_resolutionnotes",
+          "displayName": "Resolution Notes",
+          "type": "Memo",
+          "description": "What was done to resolve the case, visible to the requester."
+        },
+        {
+          "schemaName": "cr_internalnotes",
+          "displayName": "Internal Notes",
+          "type": "Memo",
+          "description": "Agent-only working notes not intended for the requester."
+        },
+        {
+          "schemaName": "cr_resolvedon",
+          "displayName": "Resolved On",
+          "type": "DateTime",
+          "dateFormat": "DateAndTime",
+          "description": "When the case was resolved; used for turnaround reporting."
+        }
+      ],
+      "statusReasons": [
+        {
+          "label": "In Progress",
+          "state": "Active"
+        },
+        {
+          "label": "On Hold",
+          "state": "Active"
+        },
+        {
+          "label": "Waiting on Requester",
+          "state": "Active"
+        },
+        {
+          "label": "Cancelled",
+          "state": "Inactive"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "OneToMany",
+      "referenced": "cr_site",
+      "referencing": "cr_case",
+      "lookup": {
+        "schemaName": "cr_Site",
+        "displayName": "Site"
+      }
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "cr_asset",
+      "referencing": "cr_case",
+      "lookup": {
+        "schemaName": "cr_Asset",
+        "displayName": "Asset"
+      }
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "systemuser",
+      "referencing": "cr_case",
+      "lookup": {
+        "schemaName": "cr_RequestedBy",
+        "displayName": "Requested By"
+      }
+    }
+  ],
+  "views": [
+    {
+      "entity": "cr_case",
+      "name": "My Active Cases",
+      "description": "Active cases owned by the current user — an agent's or requester's personal queue.",
+      "columns": [
+        "cr_casenumber",
+        "cr_casetitle",
+        "cr_category",
+        "cr_priority",
+        "statuscode",
+        "cr_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "cr_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true,
+      "filters": [
+        {
+          "attr": "ownerid",
+          "op": "eq-userid"
+        }
+      ]
+    },
+    {
+      "entity": "cr_case",
+      "name": "Unassigned Cases",
+      "description": "Active cases still owned by their requester, i.e. not yet picked up by an agent (owner = Requested By).",
+      "columns": [
+        "cr_casenumber",
+        "cr_casetitle",
+        "cr_category",
+        "cr_priority",
+        "cr_requestedby",
+        "createdon"
+      ],
+      "sort": [
+        {
+          "attr": "createdon",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true
+    },
+    {
+      "entity": "cr_case",
+      "name": "Critical & Escalated",
+      "description": "Active escalated cases (Critical priority auto-escalates) needing management attention.",
+      "columns": [
+        "cr_casenumber",
+        "cr_casetitle",
+        "cr_priority",
+        "cr_escalated",
+        "ownerid",
+        "cr_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "cr_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true,
+      "filters": [
+        {
+          "attr": "cr_escalated",
+          "op": "eq",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "entity": "cr_case",
+      "name": "All Active Cases",
+      "description": "The full active queue, most urgent first then soonest due.",
+      "columns": [
+        "cr_casenumber",
+        "cr_casetitle",
+        "cr_category",
+        "cr_priority",
+        "statuscode",
+        "ownerid",
+        "cr_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "cr_priority",
+          "dir": "desc"
+        },
+        {
+          "attr": "cr_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true
+    },
+    {
+      "entity": "cr_case",
+      "name": "Resolved Cases",
+      "description": "Cases closed with the Resolved status reason, for review and reporting.",
+      "columns": [
+        "cr_casenumber",
+        "cr_casetitle",
+        "cr_category",
+        "cr_resolutiontype",
+        "cr_resolvedon",
+        "ownerid"
+      ],
+      "sort": [
+        {
+          "attr": "cr_resolvedon",
+          "dir": "desc"
+        }
+      ],
+      "activeOnly": false,
+      "filters": [
+        {
+          "attr": "statuscode",
+          "op": "eq",
+          "value": "2"
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "entity": "cr_case",
+      "name": "Cases by Priority",
+      "chartType": "Bar",
+      "groupBy": "cr_priority",
+      "measure": "count",
+      "description": "Where the case workload sits by urgency."
+    }
+  ],
+  "dashboards": [
+    {
+      "name": "Case Charts",
+      "description": "Service-area chart view of the case workload.",
+      "tiles": [
+        {
+          "type": "chart",
+          "chart": "Cases by Priority",
+          "view": "All Active Cases"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "entity": "cr_case",
+      "name": "Case",
+      "formType": "Main",
+      "layout": "explicit",
+      "description": "The working case record: intake summary, resolution, agent-only notes and timeline.",
+      "deactivateOtherMainForms": true,
+      "tabs": [
+        {
+          "label": "Summary",
+          "sections": [
+            {
+              "label": "Case",
+              "columns": 2,
+              "fields": [
+                "cr_casetitle",
+                {
+                  "name": "cr_casenumber",
+                  "readOnly": true
+                },
+                "cr_category",
+                "cr_priority",
+                "cr_requestedby",
+                "cr_duedate",
+                "cr_escalated",
+                "cr_accessapproved"
+              ]
+            },
+            {
+              "label": "Description",
+              "columns": 1,
+              "fields": [
+                "cr_description"
+              ]
+            },
+            {
+              "label": "Location & Asset",
+              "columns": 2,
+              "fields": [
+                "cr_site",
+                "cr_asset"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Resolution",
+          "sections": [
+            {
+              "label": "Resolution",
+              "columns": 2,
+              "fields": [
+                "cr_resolutiontype",
+                "cr_resolvedon"
+              ]
+            },
+            {
+              "label": "Resolution Notes",
+              "columns": 1,
+              "fields": [
+                "cr_resolutionnotes"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Internal",
+          "sections": [
+            {
+              "label": "Internal",
+              "columns": 1,
+              "fields": [
+                "cr_internalnotes"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Timeline",
+          "sections": [
+            {
+              "label": "Timeline",
+              "columns": 1,
+              "fields": []
+            }
+          ]
+        }
+      ],
+      "quickViews": [
+        {
+          "lookup": "cr_asset",
+          "targetEntity": "cr_asset",
+          "form": "Asset Quick View",
+          "label": "Asset Details",
+          "section": "Location & Asset"
+        }
+      ]
+    },
+    {
+      "entity": "cr_case",
+      "name": "Case Quick Create",
+      "formType": "QuickCreate",
+      "layout": "explicit",
+      "description": "Fast intake from anywhere in the app: title, category, priority and description.",
+      "tabs": [
+        {
+          "label": "General",
+          "sections": [
+            {
+              "label": "New Case",
+              "columns": 1,
+              "fields": [
+                "cr_casetitle",
+                "cr_category",
+                "cr_priority",
+                "cr_description"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "cr_asset",
+      "name": "Asset Quick View",
+      "formType": "QuickView",
+      "layout": "explicit",
+      "description": "Read-only asset card (tag, status, condition) embedded on the Case form.",
+      "tabs": [
+        {
+          "label": "Asset",
+          "sections": [
+            {
+              "label": "Asset",
+              "columns": 1,
+              "fields": [
+                "cr_assettag",
+                "cr_status",
+                "cr_conditionrating"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "appShell": {
+    "areas": [
+      {
+        "label": "Service",
+        "groups": [
+          {
+            "label": "Cases",
+            "subAreas": [
+              {
+                "entity": "cr_case",
+                "title": "Cases"
+              },
+              {
+                "dashboard": "Case Charts",
+                "title": "Charts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Reference",
+        "groups": [
+          {
+            "label": "Reference",
+            "subAreas": [
+              {
+                "entity": "cr_asset",
+                "title": "Assets"
+              },
+              {
+                "entity": "cr_site",
+                "title": "Sites"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "personas": [
+    {
+      "persona": "Service Requester",
+      "jobs": [
+        {
+          "name": "Raise and follow up my own cases",
+          "surfaces": [
+            "Case Quick Create",
+            "Case",
+            "My Active Cases"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_case",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "append",
+                "appendTo"
+              ],
+              "scope": "user"
+            }
+          ]
+        },
+        {
+          "name": "Pick the site a case is about",
+          "surfaces": [
+            "Sites"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_site",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Move cases through the resolution process",
+          "surfaces": [
+            "Case"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_caseresolutionprocess",
+              "access": [
+                "create",
+                "read",
+                "write"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "persona": "Service Agent",
+      "jobs": [
+        {
+          "name": "Work and assign the case queue",
+          "surfaces": [
+            "All Active Cases",
+            "Unassigned Cases",
+            "Critical & Escalated",
+            "My Active Cases",
+            "Case"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_case",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "append",
+                "appendTo",
+                "assign"
+              ],
+              "scope": "businessUnit"
+            }
+          ]
+        },
+        {
+          "name": "Diagnose against the affected asset and site",
+          "surfaces": [
+            "Assets",
+            "Sites",
+            "Asset Quick View"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_asset",
+              "access": [
+                "read",
+                "appendTo"
+              ],
+              "scope": "businessUnit"
+            },
+            {
+              "entity": "cr_site",
+              "access": [
+                "read",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Move cases through the resolution process",
+          "surfaces": [
+            "Case"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_caseresolutionprocess",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "append",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "persona": "Service Manager",
+      "jobs": [
+        {
+          "name": "Oversee, reassign and clean up all cases",
+          "surfaces": [
+            "Case Charts",
+            "Critical & Escalated",
+            "All Active Cases",
+            "Resolved Cases",
+            "Case"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_case",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "delete",
+                "append",
+                "appendTo",
+                "assign",
+                "share"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Maintain site reference data",
+          "surfaces": [
+            "Sites",
+            "Assets"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_site",
+              "access": [
+                "read",
+                "write"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "cr_asset",
+              "access": [
+                "read",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Move cases through the resolution process",
+          "surfaces": [
+            "Case"
+          ],
+          "privileges": [
+            {
+              "entity": "cr_caseresolutionprocess",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "delete",
+                "append",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
