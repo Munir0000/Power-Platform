@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="620103e2-c808-41a9-8599-355ac33b0b33">
+  <content>{
+  "description": "Read the signed-in contact's company only",
+  "value": "_parentcustomerid_value",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Webapi/contact/fields</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

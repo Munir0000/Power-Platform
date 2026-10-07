@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="b34d9ac9-f1dd-49a9-a8aa-0fd7c8e75862">
+  <content>{
+  "description": "Enable Web API access for cr_case",
+  "value": "true",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Webapi/cr_case/enabled</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="62d04df9-1e79-4606-a28d-b66dc78f7a0a">
+  <content>{
+  "description": "A true or false value. If set to true, the portal will display the terms and conditions of the site. Users must agree to the terms and conditions before they are considered authenticated and can use the site.",
+  "value": "false",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/Registration/TermsAgreementEnabled</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

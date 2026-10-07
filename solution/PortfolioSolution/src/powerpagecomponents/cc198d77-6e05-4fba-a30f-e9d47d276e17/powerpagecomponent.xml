@@ -1,0 +1,21 @@
+<powerpagecomponent powerpagecomponentid="cc198d77-6e05-4fba-a30f-e9d47d276e17">
+  <content>{
+  "contentdisposition": 756150000,
+  "enabletracking": false,
+  "excludefromsearch": false,
+  "hiddenfromsitemap": false,
+  "parentpageid": "47ef06e1-60d3-4d63-8517-e1bb6a6d662d",
+  "partialurl": "index-CxSQh6ME.js",
+  "publishingstateid": "0d287310-cc80-465c-a246-ffe6bcbdb1d2",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <filecontent mimetype="application/octet-stream">index-CxSQh6ME.js</filecontent>
+  <iscustomizable>1</iscustomizable>
+  <name>index-CxSQh6ME.js</name>
+  <powerpagecomponenttype>3</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

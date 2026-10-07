@@ -1,0 +1,27 @@
+<powerpagecomponent powerpagecomponentid="391360fb-4b2e-480a-8078-1bd215ea403c">
+  <content>{
+  "append": true,
+  "appendto": false,
+  "create": true,
+  "delete": false,
+  "entitylogicalname": "cr_casecomment",
+  "entityname": "Company case comments",
+  "parententitypermission": "e1e975c3-4106-46d8-8aed-71c52696323b",
+  "parentrelationship": "cr_cr_case_cr_casecomment_case",
+  "read": true,
+  "scope": 756150003,
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3",
+  "write": false,
+  "adx_entitypermission_webrole": [
+    "4e58b128-a861-41e3-9fa3-bab4aebdc676"
+  ]
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Company case comments</name>
+  <powerpagecomponenttype>18</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

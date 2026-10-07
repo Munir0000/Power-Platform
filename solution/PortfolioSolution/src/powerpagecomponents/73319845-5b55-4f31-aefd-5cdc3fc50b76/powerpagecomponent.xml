@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="73319845-5b55-4f31-aefd-5cdc3fc50b76">
+  <content>{
+  "anonymoususersrole": false,
+  "authenticatedusersrole": false,
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Customer User</name>
+  <powerpagecomponenttype>11</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

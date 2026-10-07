@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="3edac343-c8b0-4654-8ee4-944551aa909b">
+  <content>{
+  "description": "Explicit cr_case columns exposed to the Customer Portal",
+  "value": "_cr_customeraccount_value,_cr_customercontact_value,cr_CustomerAccount,cr_CustomerContact,cr_casenumber,cr_caseid,cr_casetitle,cr_category,cr_description,cr_origin,cr_priority,cr_resolutionnotes,cr_resolutiontype,createdon,statuscode",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Webapi/cr_case/fields</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

@@ -1,0 +1,14 @@
+<powerpagecomponent powerpagecomponentid="be21c0fc-91c8-489b-930e-111a7baff098">
+  <content>{
+  "source": "&lt;div/&gt;\n&lt;script&gt;\n  // Code Site Shell Header: moves visitors off server-rendered auth pages back into the SPA.\n  // Separate from \"Header\" because pac pages upload-code-site resets that template on every upload.\n  (function () {\n    var path = window.location.pathname.toLowerCase();\n    var search = window.location.search;\n    var home = window.location.origin + '/';\n    if (path === '/signin') {\n      window.location.replace(home);\n      return;\n    }\n    if (path === '/account/login/externalauthenticationfailed') {\n      window.location.replace(home + (/message=access_denied/i.test(search) ? '?message=access_denied' : '?message=external_auth_failed'));\n      return;\n    }\n    // Unknown users (no pre-provisioned contact) are sent to registration; registration is closed.\n    if (path === '/register' || path === '/account/login/register' || path === '/account/login/externallogincallback') {\n      window.location.replace(home + '?message=no_access');\n    }\n  })();\n&lt;/script&gt;\n",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Code-Site-Shell-Header</name>
+  <powerpagecomponenttype>8</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

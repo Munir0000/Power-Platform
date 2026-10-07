@@ -1,0 +1,20 @@
+<powerpagecomponent powerpagecomponentid="fcb4964f-c124-4bd8-b92d-2e99d5e644b7">
+  <content>{
+  "enabletracking": false,
+  "excludefromsearch": false,
+  "hiddenfromsitemap": false,
+  "parentpageid": "39e9e611-71a8-404e-8904-773c8d8b6d38",
+  "partialurl": "Logo-sm-64.png",
+  "publishingstateid": "0d287310-cc80-465c-a246-ffe6bcbdb1d2",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <filecontent mimetype="application/octet-stream">Logo-sm-64.png</filecontent>
+  <iscustomizable>1</iscustomizable>
+  <name>Logo-sm-64.png</name>
+  <powerpagecomponenttype>3</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

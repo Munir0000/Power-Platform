@@ -1,0 +1,17 @@
+<powerpagecomponent powerpagecomponentid="99c8c24c-64e0-4d01-ac9d-08ad8405c0bc">
+  <content>{
+  "contentsnippetlanguageid": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "display_name": "Logo alt text",
+  "type": 756150000,
+  "value": "Company Name logo",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Logo alt text</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

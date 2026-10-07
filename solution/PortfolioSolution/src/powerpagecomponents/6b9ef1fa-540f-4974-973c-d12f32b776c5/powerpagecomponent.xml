@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="6b9ef1fa-540f-4974-973c-d12f32b776c5">
+  <content>{
+  "description": "Tracks usage count of the CreateSite skill",
+  "value": "1",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Site/AI/Skills/CreateSite</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

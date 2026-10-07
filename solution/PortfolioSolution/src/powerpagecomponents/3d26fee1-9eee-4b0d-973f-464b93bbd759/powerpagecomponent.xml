@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="3d26fee1-9eee-4b0d-973f-464b93bbd759">
+  <content>{
+  "description": "Link Entra ID sign-ins to pre-created contacts by email (single tenant)",
+  "value": "true",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/OpenIdConnect/AzureAD/AllowContactMappingWithEmail</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

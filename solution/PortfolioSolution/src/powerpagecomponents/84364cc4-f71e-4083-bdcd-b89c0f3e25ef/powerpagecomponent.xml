@@ -1,0 +1,21 @@
+<powerpagecomponent powerpagecomponentid="84364cc4-f71e-4083-bdcd-b89c0f3e25ef">
+  <content>{
+  "contentdisposition": 756150000,
+  "enabletracking": false,
+  "excludefromsearch": false,
+  "hiddenfromsitemap": false,
+  "parentpageid": "39e9e611-71a8-404e-8904-773c8d8b6d38",
+  "partialurl": "favicon.svg",
+  "publishingstateid": "0d287310-cc80-465c-a246-ffe6bcbdb1d2",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <filecontent mimetype="application/octet-stream">favicon.svg</filecontent>
+  <iscustomizable>1</iscustomizable>
+  <name>favicon.svg</name>
+  <powerpagecomponenttype>3</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

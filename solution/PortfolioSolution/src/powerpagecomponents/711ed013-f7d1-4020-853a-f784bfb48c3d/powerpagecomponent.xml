@@ -1,0 +1,14 @@
+<powerpagecomponent powerpagecomponentid="711ed013-f7d1-4020-853a-f784bfb48c3d">
+  <content>{
+  "pageid": "fee9e854-27d2-4218-8573-7335bfd58d7a",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Search</name>
+  <powerpagecomponenttype>13</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

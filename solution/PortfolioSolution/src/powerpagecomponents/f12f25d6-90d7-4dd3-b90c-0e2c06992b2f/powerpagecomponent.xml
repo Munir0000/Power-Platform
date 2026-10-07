@@ -1,0 +1,21 @@
+<powerpagecomponent powerpagecomponentid="f12f25d6-90d7-4dd3-b90c-0e2c06992b2f">
+  <content>{
+  "contentdisposition": 756150000,
+  "enabletracking": false,
+  "excludefromsearch": false,
+  "hiddenfromsitemap": false,
+  "parentpageid": "47ef06e1-60d3-4d63-8517-e1bb6a6d662d",
+  "partialurl": "public-sans-latin-wght-normal-DdeTHZLK.woff2",
+  "publishingstateid": "0d287310-cc80-465c-a246-ffe6bcbdb1d2",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <filecontent mimetype="application/octet-stream">public-sans-latin-wght-normal-DdeTHZLK.woff2</filecontent>
+  <iscustomizable>1</iscustomizable>
+  <name>public-sans-latin-wght-normal-DdeTHZLK.woff2</name>
+  <powerpagecomponenttype>3</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

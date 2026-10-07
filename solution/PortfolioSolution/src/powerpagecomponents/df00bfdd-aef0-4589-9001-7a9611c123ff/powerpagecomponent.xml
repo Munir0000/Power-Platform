@@ -1,0 +1,17 @@
+<powerpagecomponent powerpagecomponentid="df00bfdd-aef0-4589-9001-7a9611c123ff">
+  <content>{
+  "contentsnippetlanguageid": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "display_name": "Header/Toggle Navigation",
+  "type": 756150001,
+  "value": "Toggle navigation",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Header/Toggle Navigation</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

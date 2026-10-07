@@ -1,0 +1,47 @@
+<powerpagecomponent powerpagecomponentid="a304747e-f899-447a-9f0c-65a3ac439e4c">
+  <content>{
+  "copy": "&lt;!DOCTYPE html&gt;\n&lt;html lang=\"en\"&gt;\n  &lt;head&gt;\n    &lt;meta charset=\"UTF-8\" /&gt;\n    &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content\" /&gt;\n    &lt;title&gt;Customer Portal&lt;/title&gt;\n    &lt;meta name=\"description\" content=\"Raise and track IT and facilities support cases with the service desk.\" /&gt;\n    &lt;meta name=\"theme-color\" content=\"#ffffff\" /&gt;\n    &lt;meta name=\"color-scheme\" content=\"light\" /&gt;\n    &lt;link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" /&gt;\n    &lt;script type=\"module\" crossorigin src=\"/assets/index-CxSQh6ME.js\"&gt;&lt;/script&gt;\n    &lt;link rel=\"stylesheet\" crossorigin href=\"/assets/index-Bt67kOen.css\"&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;div id=\"root\"&gt;&lt;/div&gt;\n  &lt;/body&gt;\n&lt;/html&gt;\n",
+  "displayorder": 1,
+  "enablerating": false,
+  "enabletracking": false,
+  "excludefromsearch": false,
+  "feedbackpolicy": 756150005,
+  "hiddenfromsitemap": false,
+  "isroot": false,
+  "pagetemplateid": "11db4dcf-a694-46d8-805b-c900cb84f067",
+  "partialurl": "/",
+  "publishingstateid": "0d287310-cc80-465c-a246-ffe6bcbdb1d2",
+  "rootwebpageid": "39e9e611-71a8-404e-8904-773c8d8b6d38",
+  "sharedpageconfiguration": false,
+  "summary": "&lt;p&gt;This is a sample landing page for you to start creating your website.&lt;/p&gt;",
+  "title": "Home",
+  "webpagelanguageid": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Home</name>
+  <powerpagecomponenttype>2</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <searchcontent>Home&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" /&gt;
+    &lt;title&gt;Customer Portal&lt;/title&gt;
+    &lt;meta name="description" content="Raise and track IT and facilities support cases with the service desk." /&gt;
+    &lt;meta name="theme-color" content="#ffffff" /&gt;
+    &lt;meta name="color-scheme" content="light" /&gt;
+    &lt;link rel="icon" type="image/svg+xml" href="/favicon.svg" /&gt;
+    &lt;script type="module" crossorigin src="/assets/index-CxSQh6ME.js"&gt;&lt;/script&gt;
+    &lt;link rel="stylesheet" crossorigin href="/assets/index-Bt67kOen.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+Home</searchcontent>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

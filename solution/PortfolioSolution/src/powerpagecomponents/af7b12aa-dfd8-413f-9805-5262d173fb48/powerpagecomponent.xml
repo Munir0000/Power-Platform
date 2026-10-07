@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="af7b12aa-dfd8-413f-9805-5262d173fb48">
+  <content>{
+  "description": "Explicit cr_casecomment columns exposed to the Customer Portal",
+  "value": "_cr_authorcontact_value,_cr_case_value,cr_AuthorContact,cr_Case,cr_authortype,cr_casecommentid,cr_comment,cr_commenttitle,createdon",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Webapi/cr_casecomment/fields</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

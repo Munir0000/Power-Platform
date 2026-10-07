@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="63205b4d-5b04-423a-9b7e-8961cbf0c9f4">
+  <content>{
+  "documentbody": "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KICA8aGVhZD4KICAgIDxtZXRhIGNoYXJzZXQ9IlVURi04IiAvPgogICAgPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xLCB2aWV3cG9ydC1maXQ9Y292ZXIsIGludGVyYWN0aXZlLXdpZGdldD1yZXNpemVzLWNvbnRlbnQiIC8+CiAgICA8dGl0bGU+Q3VzdG9tZXIgUG9ydGFsPC90aXRsZT4KICAgIDxtZXRhIG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50PSJSYWlzZSBhbmQgdHJhY2sgSVQgYW5kIGZhY2lsaXRpZXMgc3VwcG9ydCBjYXNlcyB3aXRoIHRoZSBzZXJ2aWNlIGRlc2suIiAvPgogICAgPG1ldGEgbmFtZT0idGhlbWUtY29sb3IiIGNvbnRlbnQ9IiNmZmZmZmYiIC8+CiAgICA8bWV0YSBuYW1lPSJjb2xvci1zY2hlbWUiIGNvbnRlbnQ9ImxpZ2h0IiAvPgogICAgPGxpbmsgcmVsPSJpY29uIiB0eXBlPSJpbWFnZS9zdmcreG1sIiBocmVmPSIvZmF2aWNvbi5zdmciIC8+CiAgICA8c2NyaXB0IHR5cGU9Im1vZHVsZSIgY3Jvc3NvcmlnaW4gc3JjPSIvYXNzZXRzL2luZGV4LUN4U1FoNk1FLmpzIj48L3NjcmlwdD4KICAgIDxsaW5rIHJlbD0ic3R5bGVzaGVldCIgY3Jvc3NvcmlnaW4gaHJlZj0iL2Fzc2V0cy9pbmRleC1CdDY3a09lbi5jc3MiPgogIDwvaGVhZD4KICA8Ym9keT4KICAgIDxkaXYgaWQ9InJvb3QiPjwvZGl2PgogIDwvYm9keT4KPC9odG1sPgo=",
+  "filename": "index.html",
+  "isdocument": true,
+  "mimetype": "text/html",
+  "objectid": "63205b4d-5b04-423a-9b7e-8961cbf0c9f4",
+  "objecttypecode": "adx_webfile"
+}</content>
+  <filecontent mimetype="application/octet-stream">index.html</filecontent>
+  <iscustomizable>1</iscustomizable>
+  <name>index.html</name>
+  <powerpagecomponenttype>3</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

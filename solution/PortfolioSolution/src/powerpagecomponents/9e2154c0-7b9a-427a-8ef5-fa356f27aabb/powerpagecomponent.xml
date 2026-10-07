@@ -1,0 +1,17 @@
+<powerpagecomponent powerpagecomponentid="9e2154c0-7b9a-427a-8ef5-fa356f27aabb">
+  <content>{
+  "contentsnippetlanguageid": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "display_name": "Site name",
+  "type": 756150000,
+  "value": "Company Name",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Site name</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

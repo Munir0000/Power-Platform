@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="11db4dcf-a694-46d8-805b-c900cb84f067">
+  <content>{
+  "description": "Blank Template",
+  "entityname": "adx_webpage",
+  "isdefault": false,
+  "type": 756150001,
+  "usewebsiteheaderandfooter": true,
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3",
+  "webtemplateid": "94dc160d-892c-41b2-97f8-23cd26b21481"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Default studio template</name>
+  <powerpagecomponenttype>6</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

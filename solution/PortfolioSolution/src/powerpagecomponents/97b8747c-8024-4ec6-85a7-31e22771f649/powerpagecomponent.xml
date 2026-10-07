@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="97b8747c-8024-4ec6-85a7-31e22771f649">
+  <content>{
+  "description": "The Prefix entered here will be used to filter Notes Text, allowing you to control notes exposed on the Portal ex: *WEB*",
+  "value": "*WEB*",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>KnowledgeManagement/NotesFilter</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

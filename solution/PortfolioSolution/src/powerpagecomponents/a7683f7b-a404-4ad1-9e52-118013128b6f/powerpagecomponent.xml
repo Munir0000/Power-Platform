@@ -1,0 +1,16 @@
+<powerpagecomponent powerpagecomponentid="a7683f7b-a404-4ad1-9e52-118013128b6f">
+  <content>{
+  "contentsnippetlanguageid": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "display_name": "Header/Search/ToolTip",
+  "value": "Search",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Header/Search/ToolTip</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

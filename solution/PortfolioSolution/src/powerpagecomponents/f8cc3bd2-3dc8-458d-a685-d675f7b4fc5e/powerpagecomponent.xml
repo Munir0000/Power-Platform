@@ -1,0 +1,26 @@
+<powerpagecomponent powerpagecomponentid="f8cc3bd2-3dc8-458d-a685-d675f7b4fc5e">
+  <content>{
+  "append": false,
+  "appendto": true,
+  "create": false,
+  "delete": false,
+  "entitylogicalname": "account",
+  "entityname": "Company link",
+  "read": false,
+  "scope": 756150000,
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3",
+  "write": false,
+  "adx_entitypermission_webrole": [
+    "73319845-5b55-4f31-aefd-5cdc3fc50b76",
+    "4e58b128-a861-41e3-9fa3-bab4aebdc676"
+  ]
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Company link</name>
+  <powerpagecomponenttype>18</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

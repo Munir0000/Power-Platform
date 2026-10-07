@@ -1,0 +1,21 @@
+<powerpagecomponent powerpagecomponentid="acd9d6de-410b-47bd-af00-fcfc38f88f02">
+  <content>{
+  "contentdisposition": 756150000,
+  "enabletracking": false,
+  "excludefromsearch": false,
+  "hiddenfromsitemap": false,
+  "parentpageid": "47ef06e1-60d3-4d63-8517-e1bb6a6d662d",
+  "partialurl": "public-sans-vietnamese-wght-normal-CtlIRbEm.woff2",
+  "publishingstateid": "0d287310-cc80-465c-a246-ffe6bcbdb1d2",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <filecontent mimetype="application/octet-stream">public-sans-vietnamese-wght-normal-CtlIRbEm.woff2</filecontent>
+  <iscustomizable>1</iscustomizable>
+  <name>public-sans-vietnamese-wght-normal-CtlIRbEm.woff2</name>
+  <powerpagecomponenttype>3</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

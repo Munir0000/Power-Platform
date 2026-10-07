@@ -1,0 +1,18 @@
+<powerpagesites>
+  <powerpagesite powerpagesiteid="e2fdcd8d-3fe4-4295-86af-be535d46d5c3">
+    <content>{
+  "defaultlanguage": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "footerwebtemplateid": "1226debb-58cb-449b-b935-0285059afe78",
+  "headerwebtemplateid": "be21c0fc-91c8-489b-930e-111a7baff098",
+  "website_language": 1033
+}</content>
+    <datamodelversion>2.0</datamodelversion>
+    <enhancedauthorization>0</enhancedauthorization>
+    <iscustomizable>1</iscustomizable>
+    <name>Customer Portal</name>
+    <powerpagesitetype>2</powerpagesitetype>
+    <primarydomainname>munir-customer-portal.powerappsportals.com</primarydomainname>
+    <statecode>0</statecode>
+    <statuscode>1</statuscode>
+  </powerpagesite>
+</powerpagesites>

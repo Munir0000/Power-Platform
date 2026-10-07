@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="6adb0698-9735-47a6-babf-85d7c1dd70e1">
+  <content>{
+  "description": "Map Entra ID claims to contact fields on first sign-in (UPN as email; workforce v1.0 tokens lack the email claim)",
+  "value": "firstname=given_name,lastname=family_name,emailaddress1=upn",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/OpenIdConnect/AzureAD/RegistrationClaimsMapping</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

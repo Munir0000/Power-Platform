@@ -1,0 +1,16 @@
+<powerpagecomponent powerpagecomponentid="4489927e-f533-4be1-b5b2-95db87287c55">
+  <content>{
+  "displayorder": 1,
+  "isdefault": false,
+  "isvisible": false,
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Draft</name>
+  <powerpagecomponenttype>1</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

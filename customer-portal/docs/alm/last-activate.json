@@ -1,0 +1,11 @@
+{
+  "stageName": null,
+  "siteName": "Customer Portal",
+  "siteUrl": "https://munir-customer-portal.powerappsportals.com",
+  "websiteRecordId": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3",
+  "environmentUrl": "https://munirdevelopment.crm17.dynamics.com",
+  "environmentId": "292afabb-8008-e236-a8b0-c6e4427dde4a",
+  "activatedAt": "2026-10-07T17:17:16.195Z",
+  "status": "Activated",
+  "cloud": "Public"
+}

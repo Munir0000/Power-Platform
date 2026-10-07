@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="8d3b7f77-9555-4d58-89e9-43769bb17a41">
+  <content>{
+  "description": "Enable Web API access for contact (own profile company lookup)",
+  "value": "true",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Webapi/contact/enabled</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

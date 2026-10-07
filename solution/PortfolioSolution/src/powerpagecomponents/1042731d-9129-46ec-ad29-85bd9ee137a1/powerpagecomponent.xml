@@ -1,0 +1,18 @@
+<powerpagecomponent powerpagecomponentid="1042731d-9129-46ec-ad29-85bd9ee137a1">
+  <content>{
+  "entityname": "adx_webpage",
+  "isdefault": false,
+  "rewriteurl": "~/Pages/Search.aspx",
+  "usewebsiteheaderandfooter": true,
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3",
+  "webtemplateid": "a3506481-b457-499f-86af-52f6b0ad09f7"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Search</name>
+  <powerpagecomponenttype>6</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

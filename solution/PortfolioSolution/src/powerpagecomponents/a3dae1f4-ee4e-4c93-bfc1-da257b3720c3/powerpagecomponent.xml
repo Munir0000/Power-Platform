@@ -1,0 +1,17 @@
+<powerpagecomponent powerpagecomponentid="a3dae1f4-ee4e-4c93-bfc1-da257b3720c3">
+  <content>{
+  "contentsnippetlanguageid": "788a9a07-7d84-41a5-ab5e-c97a9b11c12e",
+  "display_name": "Footer",
+  "type": 756150001,
+  "value": "&lt;p&gt;Copyright © {{ now | date: 'yyyy' }}. All rights reserved.&lt;/p&gt;",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Footer</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

@@ -1,0 +1,15 @@
+<powerpagecomponent powerpagecomponentid="31388a15-a9e8-48a3-a504-0f9be6eccc35">
+  <content>{
+  "description": "Keep contact name and email in sync with Entra ID on every sign-in",
+  "value": "firstname=given_name,lastname=family_name,emailaddress1=upn",
+  "websiteid": "e2fdcd8d-3fe4-4295-86af-be535d46d5c3"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Authentication/OpenIdConnect/AzureAD/LoginClaimsMapping</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>e2fdcd8d-3fe4-4295-86af-be535d46d5c3</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>
