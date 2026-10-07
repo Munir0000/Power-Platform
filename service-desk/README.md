@@ -9,9 +9,9 @@
   <img src="https://img.shields.io/badge/Dataverse-088142?style=flat-square" alt="Dataverse">
   <img src="https://img.shields.io/badge/Business%20Process%20Flow-0F6CBD?style=flat-square" alt="Business process flow">
   <img src="https://img.shields.io/badge/Business%20Rules-5B2BA6?style=flat-square" alt="Business rules">
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright">
   <img src="https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square" alt="Claude Code">
-  <img src="https://img.shields.io/badge/Tests-27%2F27%20passing-2EAD33?style=flat-square" alt="27 of 27 tests passing">
+  <img src="https://img.shields.io/badge/Model%20Apps%20Plugin-0E7490?style=flat-square" alt="Model Apps plugin">
+  <img src="https://img.shields.io/badge/Human%20in%20the%20loop-0B1E4A?style=flat-square" alt="Human in the loop">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ Service requests arrive by email, chat and corridor conversation. Nobody can say
 
 ## See it in action
 
-Recorded from the running app with Playwright on sample data. Nothing in these recordings was saved.
+Recorded from the running app on sample data. Nothing in these recordings was saved.
 
 <table>
 <tr>
@@ -130,37 +130,41 @@ Each role is sized from the work that persona actually does:
 
 Business process flow tables are organization-owned, so Dataverse only allows Organization-level privileges on them. In practice a user only sees the process on cases they can already open.
 
-### How it was put together
+## How it was built
 
-The data model, forms, views, charts, dashboard, sitemap and security roles are described in a single reviewable **[App Spec](app-spec.json)** and built headlessly with Claude Code's model-apps `app-builder`. The spec is idempotent, so a re-run only fills gaps.
+Built with **Claude Code and the model-apps plugin, with me in the loop**. Claude and the plugin handled the bulk of the build from a single reviewable **[App Spec](app-spec.json)**. I designed the requirements, approved the plan, and built the business logic by hand where it needed a maker's judgement.
 
-A few requirements were beyond the builder and were finished by hand or with targeted Web API calls:
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| Requirement | How it was delivered |
-| --- | --- |
-| Business rules | The environment rejected rule creation through the API, so the four rules were built in the maker portal ([guide](docs/business-rules-and-bpf-guide.md)) |
-| Branching business process flow | Built in the maker portal ([guide](docs/business-rules-and-bpf-guide.md)), then privileges added to the three roles |
-| Restrict Delete, status reason labels | Set in the maker portal |
-| *Unassigned Cases* (owner = Requested By) | View FetchXML patched with a column comparison (`valueof`) |
-| *Cases by Status Reason* pie chart | Created directly, since status reason isn't a regular choice column |
-| Dedicated Timeline tab | Open: hand-written timeline markup broke the form's client model (caught by the UI tests), so the move is being done in the form designer instead |
-| Dashboard chart tiles | Tile height corrected after the screenshot run showed the charts rendering with zero height |
+**🤖 Claude Code + model-apps plugin**
 
-## Tested
+- Case table, columns, global choices and status reasons
+- Relationships to Site, Asset and User
+- Main, Quick Create and Asset Quick View forms
+- The five case views and the charts dashboard
+- App module and sitemap
+- Three security roles, sized per persona
+- Targeted fixes the builder can't express: the *Unassigned Cases* column comparison, the status reason pie chart and the dashboard tile layout
 
-| Suite | What it covers | Result |
-| --- | --- | --- |
-| [`tests/api-tests.js`](tests/api-tests.js) | Server-side behaviour on temporary records that are deleted afterwards: auto-numbering, rule 1 outside the form, Restrict Delete, status reasons, every view, the four rules and the BPF definition, one branch per case |✅ 14 / 14 |
-| [`tests/ui-tests.js`](tests/ui-tests.js) | The live Case form in Playwright, driven through the Client API: all four rules including their "else" branches, BPF routing and re-routing, and the asset quick view. Saving is blocked, and the test proves the record is unchanged | ✅ 13 / 13 |
+</td>
+<td width="50%" valign="top">
 
-```bash
-az login
-export DATAVERSE_URL=https://yourorg.crm.dynamics.com
-node tests/api-tests.js
+**🧑‍💻 Human in the loop (me)**
 
-npm i -D playwright
-APP_ID=<service desk app id> node tests/ui-tests.js   # first run: sign in in the browser window
-```
+- Requirements, data model and security design
+- Reviewing and approving the build plan
+- The **four business rules**, built in the maker portal
+- The branching **Case Resolution Process** BPF
+- Restrict Delete on Site and Asset, and the *New* / *Resolved* status labels
+- Testing the app end to end
+
+</td>
+</tr>
+</table>
+
+The step-by-step guide I followed for the rules and the process flow is in [docs/business-rules-and-bpf-guide.md](docs/business-rules-and-bpf-guide.md).
 
 ## How to run / deploy
 
@@ -169,7 +173,6 @@ Prerequisites: a Dataverse environment with the [Portfolio Solution](../solution
 1. **Build the app from the spec.** With Claude Code and the model-apps plugin, run `/model-apps:app-builder` and point it at [`app-spec.json`](app-spec.json). The build is idempotent, so you can re-run it safely.
 2. **Add the business rules and the business process flow** by following [docs/business-rules-and-bpf-guide.md](docs/business-rules-and-bpf-guide.md).
 3. **Assign the roles.** Give each person one *Service* role plus *Basic User*.
-4. **Check it.** Run both test suites above.
 
 ---
 

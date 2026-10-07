@@ -119,7 +119,7 @@ Code App · React · TypeScript · Dataverse
 | --- | --- | --- |
 | [Asset Register](./asset-register) | Code app for tracking equipment, sites and 1–5 condition checks, with server-side filtering and a per-site overview | Code App · React · TypeScript · Dataverse |
 | [Portfolio Solution](./solution) | Unpacked Dataverse solution behind the Asset Register: tables, choices, three security roles, a secured cost column and the packaged app | Dataverse · Solution Packager |
-| [Service Desk](./service-desk) | Case management with four no-code business rules, a branching business process flow (Approve or Diagnose) and role-based security, with Playwright-tested form logic | Model-driven · Dataverse · BPF · Business Rules · Playwright |
+| [Service Desk](./service-desk) | Case management with four no-code business rules, a branching business process flow (Approve or Diagnose) and role-based security. Built with Claude Code and the model-apps plugin, with the rules and process flow built by hand | Model-driven · Dataverse · BPF · Business Rules · Claude Code |
 | [Approval Workflows](./Approval%20Workflows) | Custom-response, sequential, parallel and Teams adaptive card approval flows | Power Automate · SharePoint · Teams |
 | [Paw & Heart Animal Shelter Management](./Paw%20%26%20Heart%20Animal%20Shelter%20Management) | Shelter, animal and foster-family management with a staff app, a foster app, email automation and Power BI | Dataverse · Model-driven · Canvas · Power Automate · Power BI |
 | [Document Management](./Document-Manegement%28Sharepoint-PowerAutomate%29) | SharePoint library with JSON-formatted views, approvals, a rejected-document folder and 7-day clean-up | SharePoint · Power Automate |
