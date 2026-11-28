@@ -36,6 +36,13 @@ I set myself one more rule: **no clicking it together.** Every control, formula 
 
 ## How it was built
 
+<p align="center">
+  <img src="docs/images/pipeline.webp" alt="Pipeline: reference design to Claude Code, which drives Dataverse scripts and the Canvas Authoring MCP; the MCP writes to Studio, the app is published, Playwright measures it and feeds defects back to the MCP; the design skills inform Claude Code" width="100%">
+</p>
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     A["Reference design"] --> B["Claude Code<br/>plan · tokens · schema"]
@@ -47,6 +54,8 @@ flowchart LR
     G -- "measured defects" --> D
     H["Design skills<br/>impeccable · Emil Kowalski"] -.-> B
 ```
+
+</details>
 
 | Tool | What it actually did |
 |---|---|
@@ -76,6 +85,13 @@ flowchart LR
 
 ## Data model
 
+<p align="center">
+  <img src="docs/images/erd.webp" alt="Entity relationship diagram: product and sales order line (restrict delete), sales order and sales order line (parental cascade), warehouse and sales order (restrict delete), with each table's columns" width="100%">
+</p>
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
 ```mermaid
 erDiagram
     grnai_product ||--o{ grnai_salesorderline : "Restrict delete"
@@ -86,6 +102,8 @@ erDiagram
     grnai_salesorderline { int qty currency unitprice "price snapshot" decimal discountpct currency linetotal }
     grnai_warehouse { string name string code }
 ```
+
+</details>
 
 <p align="center">
   <img src="docs/images/solution.webp" alt="The GRN Order Screen solution: the canvas app, three choices and four tables" width="100%">
