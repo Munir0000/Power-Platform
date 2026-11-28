@@ -1,0 +1,140 @@
+App:
+  Properties:
+    Formulas: |-
+      =// ===== Design tokens (sampled from the reference; single source of truth) =====
+      ThemeColors = {
+          Primary: ColorValue("#237F03"),
+          PrimaryHover: ColorValue("#1C6E02"),
+          PrimaryPressed: ColorValue("#155501"),
+          PrimaryText: ColorValue("#1E6B05"),
+          PrimarySoft: ColorValue("#E2F6CE"),
+          PrimarySubtle: ColorValue("#E9F2E3"),
+          StepFuture: ColorValue("#E0EDD4"),
+          StepLine: ColorValue("#5EA05C"),
+          PageBg: ColorValue("#F1F1F1"),
+          Surface: ColorValue("#FFFFFF"),
+          SurfaceHover: ColorValue("#F6F9F4"),
+          Border: ColorValue("#DBDBDB"),
+          Divider: ColorValue("#EAEAEA"),
+          TextPrimary: ColorValue("#111111"),
+          TextSecondary: ColorValue("#4A4A4A"),
+          TextMuted: ColorValue("#6B6B6B"),
+          NavIdle: ColorValue("#757575"),
+          Required: ColorValue("#C4262E"),
+          DisabledFill: ColorValue("#E6E6E6"),
+          DisabledText: ColorValue("#8A8A8A"),
+          OnPrimary: ColorValue("#FFFFFF"),
+          Transparent: RGBA(0, 0, 0, 0)
+      };
+      // ===== Responsive model =====
+      // This app uses the phone form factor (landscape), which Power Apps renders at double density:
+      // the player lays out a 200% canvas and scales it by 0.5 (measured with Playwright at every viewport).
+      // So 2 design units = 1 CSS pixel. Convert once, then reason in real CSS pixels everywhere else.
+      UnitsPerPx = 2;
+      ViewW = App.Width / UnitsPerPx;
+      ViewH = App.Height / UnitsPerPx;
+      // Breakpoints in real CSS pixels
+      IsPhone = ViewW < 600;
+      IsCompact = ViewW < 1000;
+      // Desktop grows the whole design proportionally from the 1366x768 reference, bounded by width AND height
+      // (so short/ultrawide windows never overflow). Tablet/phone stay at 1:1 and reflow instead.
+      // Scale carries the density factor, so every token below is expressed in CSS pixels.
+      // Width grows the design up to 1.4x; height can also shrink it (to 0.85x) so a 1366 laptop browser
+      // (~720px usable) still shows Create Order without scrolling.
+      Scale = UnitsPerPx * If(IsCompact, 1, Min(Max(1, Min(1.4, ViewW / 1366)), Max(0.85, ViewH / 768)));
+      // The cart drops its Unit Price column when the order card is narrow (the line total still includes it)
+      CartNarrow = If(IsCompact, ViewW < 760, ViewW < 1200);
+      // 4-pt spacing scale (px at the 1366x768 design size, multiplied by Scale)
+      Space = { None: 0, XXS: 2 * Scale, XS: 4 * Scale, S: 8 * Scale, M: 12 * Scale, L: 16 * Scale, XL: 20 * Scale, XXL: 24 * Scale };
+      // Corner radii per element class
+      Radius = { None: 0, S: 4 * Scale, M: 6 * Scale, L: 8 * Scale, Pill: 999 };
+      // Type scale in px for Modern controls (reference px x 0.817 at 1366 wide, multiplied by Scale)
+      FontSize = {
+          H1: 21 * Scale, H2: 17.5 * Scale, H3: 15.5 * Scale, Button: 14 * Scale, Nav: 13 * Scale,
+          Body: 13 * Scale, Input: 13.5 * Scale, Label: 12 * Scale, Meta: 11 * Scale, Total: 16 * Scale
+      };
+      // Structural sizes (named Sizes because "Layout" is a reserved enum name)
+      Sizes = {
+          NavWidth: If(IsPhone, 0, IsCompact, 76 * Scale, 116 * Scale),
+          HeaderHeight: If(IsPhone, 56 * Scale, 64 * Scale),
+          StepBarHeight: 58 * Scale,
+          InputHeight: 32 * Scale,
+          ButtonHeight: 36 * Scale,
+          RowHeight: 84 * Scale,
+          CartRowHeight: 52 * Scale,
+          IconButton: 32 * Scale,
+          // Stacked-card heights on tablet/phone (the body scrolls)
+          CompactProductListHeight: 440 * Scale,
+          CompactOrderHeight: If(IsPhone, 960, 700) * Scale
+      };
+
+      // ===== Business constants =====
+      TaxRate = 0.11;
+      NotesMax = 500;
+      DiscountOptions = [0, 5, 10, 15, 20];
+      // Filter options: a local "All" entry followed by the live Dataverse choice labels (label-only, so the table is uniformly typed)
+      CategoryFilterOptions = Table(
+          {Label: "All Categories"},
+          ForAll(Choices('GRN AI Product Category'), {Label: Text(ThisRecord.Value)})
+      );
+      BrandFilterOptions = Table(
+          {Label: "All Brands"},
+          ForAll(Choices('GRN AI Brand'), {Label: Text(ThisRecord.Value)})
+      );
+      // Visit context shown in the header (the order is taken during this store visit)
+      VisitStart = DateTime(2026, 10, 28, 13, 0, 0);
+      VisitEnd = DateTime(2026, 10, 28, 13, 15, 0);
+      StepItems = Table(
+          {Num: 1, Label: "Preparation"},
+          {Num: 2, Label: "Store Check"},
+          {Num: 3, Label: "Survey"},
+          {Num: 4, Label: "Promotion"},
+          {Num: 5, Label: "Order"},
+          {Num: 6, Label: "Finalization"}
+      );
+      CurrentStep = 5;
+      // Left navigation (Fluent icon names for ModernIcon); "calendar" is the active area for a store visit
+      NavItems = Table(
+          {Key: "activities", Label: "Activities", Icon: "Edit"},
+          {Key: "calendar", Label: "Calendar", Icon: "Calendar"},
+          {Key: "accounts", Label: "Accounts", Icon: "Building"},
+          {Key: "products", Label: "Products", Icon: "Tag"},
+          {Key: "copilot", Label: "Copilot", Icon: "Sparkle"}
+      );
+      // Brand mark: two-tone leaf as an inline SVG (no external asset to host)
+      LogoLeafSvg = "data:image/svg+xml;utf8," & EncodeUrl(
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'>" &
+          "<path d='M6 34 C6 16 18 5 36 4 C35 22 24 34 6 34 Z' fill='#5FB536'/>" &
+          "<path d='M6 34 C14 26 22 18 33 8' stroke='#237F03' stroke-width='3' fill='none' stroke-linecap='round'/>" &
+          "<path d='M2 30 C2 20 8 13 17 11 C14 18 10 25 2 30 Z' fill='#237F03'/>" &
+          "</svg>"
+      );
+
+      // ===== Business UDFs =====
+      // Line total after percentage discount, rounded to cents (disc is a fraction: 0.05 = 5%)
+      LineTotal(qty: Number, price: Number, disc: Number): Number = Round(qty * price * (1 - disc), 2);
+      // Tax on a subtotal, rounded to cents
+      TaxAmount(sub: Number): Number = Round(sub * TaxRate, 2);
+      // Grand total = subtotal + rounded tax
+      GrandTotal(sub: Number): Number = sub + TaxAmount(sub);
+      // One money formatter for every amount on screen (keeps columns visually aligned)
+      Money(x: Number): Text = Text(x, "$#,##0.00");
+    OnStart: |-
+      =// Seed the visit's cart with the three products from the reference order.
+      // Product records are kept on each line so the Patch can bind the lookup directly.
+      With(
+          {
+              p9: LookUp(Products, grnai_productcode = "1000000009"),
+              p10: LookUp(Products, grnai_productcode = "1000000010"),
+              p11: LookUp(Products, grnai_productcode = "1000000011")
+          },
+          ClearCollect(
+              colCart,
+              {Code: p9.grnai_productcode, Product: p9, Qty: 10, UnitPrice: p9.grnai_unitprice, DiscountPct: 0.05},
+              {Code: p10.grnai_productcode, Product: p10, Qty: 20, UnitPrice: p10.grnai_unitprice, DiscountPct: 0},
+              {Code: p11.grnai_productcode, Product: p11, Qty: 5, UnitPrice: p11.grnai_unitprice, DiscountPct: 0.1}
+          )
+      );
+      Set(gblSaving, false)
+    StartScreen: =scrOrder
+    Theme: =PowerAppsTheme

@@ -1,0 +1,147 @@
+ComponentDefinitions:
+  cmpStepBar:
+    DefinitionType: CanvasComponent
+    Description: Process indicator. Steps before CurrentStep are complete, CurrentStep is highlighted, later steps are upcoming.
+    AccessAppScope: true
+    CustomProperties:
+      CurrentStep:
+        PropertyKind: Input
+        DisplayName: CurrentStep
+        Description: Number of the active step (1-based).
+        DataType: Number
+        Default: =1
+      Steps:
+        PropertyKind: Input
+        DisplayName: Steps
+        Description: 'Table of steps: {Num: Number, Label: Text}.'
+        DataType: Table
+        Default: |-
+          =Table({Num: 1, Label: "Step"})
+    Properties:
+      Fill: =ThemeColors.Surface
+      Height: =Sizes.StepBarHeight
+      Width: =1200 * Scale
+    Children:
+      - conStepBarRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =ThemeColors.Surface
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Horizontal
+            PaddingLeft: =Space.L
+            PaddingRight: =Space.L
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - galStepBarSteps:
+                Control: Gallery
+                Variant: Horizontal
+                Properties:
+                  AccessibleLabel: ="Order process steps"
+                  Items: =cmpStepBar.Steps
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  Selectable: =false
+                  ShowScrollbar: =false
+                  TabIndex: =0
+                  TemplatePadding: =0
+                  TemplateSize: =Self.Width / Max(1, CountRows(cmpStepBar.Steps))
+                Children:
+                  - conStepBarItem:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Height: =Parent.TemplateHeight
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =Space.M
+                        PaddingRight: =Space.L
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Width: =Parent.TemplateWidth
+                      Children:
+                        - conStepBarCircle:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =ThemeColors.PrimaryText
+                              BorderThickness: =If(ThisItem.Num = cmpStepBar.CurrentStep, 1.5 * UnitsPerPx, 0)
+                              DropShadow: =DropShadow.None
+                              Fill: =If(ThisItem.Num < cmpStepBar.CurrentStep, ThemeColors.Primary, ThisItem.Num = cmpStepBar.CurrentStep, ThemeColors.Surface, ThemeColors.StepFuture)
+                              FillPortions: =0
+                              Height: =32 * Scale
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =Radius.Pill
+                              RadiusBottomRight: =Radius.Pill
+                              RadiusTopLeft: =Radius.Pill
+                              RadiusTopRight: =Radius.Pill
+                              Width: =32 * Scale
+                            Children:
+                              - txtStepBarNum:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: ="Step " & ThisItem.Num & If(ThisItem.Num < cmpStepBar.CurrentStep, ", completed", ThisItem.Num = cmpStepBar.CurrentStep, ", current", "")
+                                    Align: =Align.Center
+                                    Color: =If(ThisItem.Num < cmpStepBar.CurrentStep, ThemeColors.OnPrimary, ThemeColors.PrimaryText)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =Max(24 * Scale, (FontSize.Nav) * 1.5)
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =FontSize.Nav
+                                    Text: =Text(ThisItem.Num)
+                                    Width: =28 * Scale
+                        - txtStepBarLabel:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Color: =ThemeColors.PrimaryText
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =If(ThisItem.Num = cmpStepBar.CurrentStep, FontWeight.Semibold, FontWeight.Normal)
+                              Height: =Max(24 * Scale, (FontSize.Nav) * 1.5)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =FontSize.Nav
+                              Text: =ThisItem.Label
+                              Visible: =!IsCompact || (ThisItem.Num = cmpStepBar.CurrentStep && !IsPhone)
+                              Width: =96 * Scale
+                              Wrap: =false
+                        - conStepBarLine:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              DropShadow: =DropShadow.None
+                              Fill: =ThemeColors.StepLine
+                              Height: =2 * Scale
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMaxWidth: =48 * Scale
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Visible: =ThisItem.Num < CountRows(cmpStepBar.Steps) && !IsPhone

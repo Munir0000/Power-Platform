@@ -1,0 +1,190 @@
+ComponentDefinitions:
+  cmpHeader:
+    DefinitionType: CanvasComponent
+    Description: Visit header with title and the Customer 360, Back and Next Step actions. Actions are raised as events for the host screen.
+    AccessAppScope: true
+    CustomProperties:
+      OnBack:
+        PropertyKind: Event
+        DisplayName: OnBack
+        Description: Raised when Back is selected.
+        ReturnType: None
+        Default: =
+      OnCustomer360:
+        PropertyKind: Event
+        DisplayName: OnCustomer360
+        Description: Raised when Customer 360 is selected.
+        ReturnType: None
+        Default: =
+      OnNextStep:
+        PropertyKind: Event
+        DisplayName: OnNextStep
+        Description: Raised when Next Step is selected.
+        ReturnType: None
+        Default: =
+      Title:
+        PropertyKind: Input
+        DisplayName: Title
+        Description: Header title (the visit date and time slot).
+        DataType: Text
+        Default: ="Visit"
+    Properties:
+      Fill: =ThemeColors.Surface
+      Height: =Sizes.HeaderHeight
+      Width: =1250 * Scale
+    Children:
+      - conHeaderRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =ThemeColors.Surface
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - conHeaderRow:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =Space.S
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =Space.L
+                  PaddingRight: =Space.L
+                Children:
+                  - conHeaderIconTile:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =ThemeColors.Primary
+                        FillPortions: =0
+                        Height: =34 * Scale
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =Radius.M
+                        RadiusBottomRight: =Radius.M
+                        RadiusTopLeft: =Radius.M
+                        RadiusTopRight: =Radius.M
+                        Visible: =!IsPhone
+                        Width: =34 * Scale
+                      Children:
+                        - icoHeaderVisit:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: ="Store visit"
+                              Height: =20 * Scale
+                              Icon: ="Calendar"
+                              IconColor: =ThemeColors.OnPrimary
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Width: =20 * Scale
+                  - txtHeaderTitle:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Color: =ThemeColors.TextPrimary
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Max(34 * Scale, (If(IsPhone, 16, FontSize.H1)) * 1.5)
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =Space.XS
+                        PaddingTop: =0
+                        Size: =If(IsPhone, 15 * Scale, FontSize.H1)
+                        Text: =cmpHeader.Title
+                        Wrap: =false
+                  - btnHeaderCustomer360:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Open Customer 360"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =ThemeColors.Primary
+                        BorderColor: =ThemeColors.Border
+                        Color: =ThemeColors.TextPrimary
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Sizes.ButtonHeight
+                        Icon: ="People"
+                        Layout: =If(IsCompact, ButtonLayout.IconOnly, ButtonLayout.IconBefore)
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =cmpHeader.OnCustomer360()
+                        RadiusBottomLeft: =Radius.M
+                        RadiusBottomRight: =Radius.M
+                        RadiusTopLeft: =Radius.M
+                        RadiusTopRight: =Radius.M
+                        Size: =FontSize.Button
+                        Text: ="Customer 360"
+                        Width: =If(IsCompact, Sizes.ButtonHeight, 150 * Scale)
+                  - btnHeaderBack:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Back to the previous step"
+                        Appearance: =ButtonAppearance.Outline
+                        BasePaletteColor: =ThemeColors.Primary
+                        BorderColor: =ThemeColors.Border
+                        Color: =ThemeColors.TextPrimary
+                        Font: =Font.'Segoe UI'
+                        Height: =Sizes.ButtonHeight
+                        Icon: ="ArrowLeft"
+                        Layout: =If(IsPhone, ButtonLayout.IconOnly, ButtonLayout.TextOnly)
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =cmpHeader.OnBack()
+                        RadiusBottomLeft: =Radius.M
+                        RadiusBottomRight: =Radius.M
+                        RadiusTopLeft: =Radius.M
+                        RadiusTopRight: =Radius.M
+                        Size: =FontSize.Button
+                        Text: ="Back"
+                        Width: =If(IsPhone, Sizes.ButtonHeight, 66 * Scale)
+                  - btnHeaderNextStep:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Go to the next step"
+                        BasePaletteColor: =ThemeColors.Primary
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Sizes.ButtonHeight
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        OnSelect: =cmpHeader.OnNextStep()
+                        RadiusBottomLeft: =Radius.M
+                        RadiusBottomRight: =Radius.M
+                        RadiusTopLeft: =Radius.M
+                        RadiusTopRight: =Radius.M
+                        Size: =FontSize.Button
+                        Text: ="Next Step"
+                        Width: =108 * Scale
+            - conHeaderDivider:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =ThemeColors.Divider
+                  FillPortions: =0
+                  Height: =1 * Scale
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0

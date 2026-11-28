@@ -1,0 +1,180 @@
+ComponentDefinitions:
+  cmpSideNav:
+    DefinitionType: CanvasComponent
+    Description: Left navigation rail with the GRN brand mark. The item whose Key equals SelectedKey is highlighted.
+    AccessAppScope: true
+    CustomProperties:
+      SelectedKey:
+        PropertyKind: Input
+        DisplayName: SelectedKey
+        Description: Key of the highlighted navigation item (from NavItems).
+        DataType: Text
+        Default: ="calendar"
+    Properties:
+      Fill: =ThemeColors.Surface
+      Height: =768 * Scale
+      Width: =Sizes.NavWidth
+    Children:
+      - conSideNavRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =ThemeColors.Surface
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =Space.M
+            PaddingLeft: =Space.M
+            PaddingRight: =Space.M
+            PaddingTop: =Space.M
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - conSideNavLogo:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =52 * Scale
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                Children:
+                  - conSideNavLogoRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =32 * Scale
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =Space.XS
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                      Children:
+                        - imgSideNavLeaf:
+                            Control: Image
+                            Properties:
+                              AccessibleLabel: ="GRN leaf logo"
+                              DisplayMode: =DisplayMode.View
+                              Height: =26 * Scale
+                              Image: =LogoLeafSvg
+                              TabIndex: =0
+                              Width: =26 * Scale
+                        - txtSideNavBrand:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Color: =ThemeColors.Primary
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =Max(32 * Scale, (23 * Scale) * 1.5)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =23 * Scale
+                              Text: ="GRN"
+                              Visible: =!IsCompact
+                              Width: =62 * Scale
+                              Wrap: =false
+                  - txtSideNavProduct:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Center
+                        Color: =ThemeColors.TextPrimary
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =Max(16 * Scale, (FontSize.Meta) * 1.5)
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9.5 * Scale
+                        Text: ="Green Retail Suite"
+                        Visible: =!IsCompact
+                        Wrap: =false
+            - galSideNavItems:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  AccessibleLabel: ="Main navigation"
+                  Items: =NavItems
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  Selectable: =false
+                  ShowScrollbar: =false
+                  TabIndex: =0
+                  TemplatePadding: =Space.S
+                  TemplateSize: =If(IsCompact, 52, 72) * Scale
+                Children:
+                  - conSideNavTile:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        Fill: =If(ThisItem.Key = cmpSideNav.SelectedKey, ThemeColors.Primary, ThemeColors.Transparent)
+                        Height: =Parent.TemplateHeight
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =Space.XS
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        RadiusBottomLeft: =Radius.L
+                        RadiusBottomRight: =Radius.L
+                        RadiusTopLeft: =Radius.L
+                        RadiusTopRight: =Radius.L
+                        Width: =Parent.TemplateWidth
+                      Children:
+                        - icoSideNavItem:
+                            Control: ModernIcon
+                            Properties:
+                              AccessibleLabel: =ThisItem.Label
+                              Height: =26 * Scale
+                              Icon: =ThisItem.Icon
+                              IconColor: =If(ThisItem.Key = cmpSideNav.SelectedKey, ThemeColors.OnPrimary, ThemeColors.NavIdle)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =If(
+                                    ThisItem.Key <> cmpSideNav.SelectedKey,
+                                    Notify(ThisItem.Label & " isn't part of this order demo.", NotificationType.Information)
+                                )
+                              Tooltip: =ThisItem.Label
+                              Width: =26 * Scale
+                        - txtSideNavItem:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Center
+                              Color: =If(ThisItem.Key = cmpSideNav.SelectedKey, ThemeColors.OnPrimary, ThemeColors.NavIdle)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =If(ThisItem.Key = cmpSideNav.SelectedKey, FontWeight.Semibold, FontWeight.Normal)
+                              Height: =Max(20 * Scale, (FontSize.Nav) * 1.5)
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =If(
+                                    ThisItem.Key <> cmpSideNav.SelectedKey,
+                                    Notify(ThisItem.Label & " isn't part of this order demo.", NotificationType.Information)
+                                )
+                              PaddingBottom: =0
+                              PaddingTop: =0
+                              Size: =FontSize.Nav
+                              Text: =ThisItem.Label
+                              Visible: =!IsCompact
+                              Width: =Parent.Width - Space.S
+                              Wrap: =false

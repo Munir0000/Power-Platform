@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="GRN Order Screen: a Canvas app built and verified with Claude Code, the Canvas Authoring MCP and Playwright">
+<style>
+  .name{font:700 54px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#FFFFFF;letter-spacing:1px}
+  .role{font:500 26px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#E2F6CE}
+  .tag{font:600 15px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#BBF7D0;letter-spacing:4px}
+</style>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0B1E4A"><animate attributeName="stop-color" values="#0B1E4A;#1E3A2B;#0B1E4A" dur="12s" repeatCount="indefinite"/></stop>
+    <stop offset="55%" stop-color="#166534"><animate attributeName="stop-color" values="#166534;#5B2BA6;#166534" dur="12s" repeatCount="indefinite"/></stop>
+    <stop offset="100%" stop-color="#237F03"><animate attributeName="stop-color" values="#237F03;#0E7490;#237F03" dur="12s" repeatCount="indefinite"/></stop>
+  </linearGradient>
+  <radialGradient id="glow"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+  <clipPath id="c0"><rect x="80" y="152" height="46" width="0"><animate attributeName="width" values="0;740;740;0" keyTimes="0;0.25;0.85;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<rect width="1200" height="260" rx="18" fill="url(#bg)"/>
+<circle cx="980" cy="80" r="110" fill="url(#glow)"><animate attributeName="cy" values="80;110;80" dur="7s" repeatCount="indefinite"/></circle>
+<circle cx="1110" cy="200" r="75" fill="url(#glow)"><animate attributeName="cx" values="1110;1070;1110" dur="9s" repeatCount="indefinite"/></circle>
+<g fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2">
+  <rect x="890" y="58" width="96" height="62" rx="8"><animate attributeName="y" values="58;66;58" dur="6s" repeatCount="indefinite"/></rect>
+  <rect x="1010" y="120" width="48" height="74" rx="8"><animate attributeName="y" values="120;112;120" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="1080" y="60" width="28" height="50" rx="6"><animate attributeName="y" values="60;70;60" dur="7s" repeatCount="indefinite"/></rect>
+</g>
+<text x="82" y="78" class="tag">POWER APPS CANVAS · DATAVERSE · CLAUDE CODE + MCP</text>
+<text x="78" y="140" class="name">GRN Order Screen</text>
+<text x="80" y="184" clip-path="url(#c0)" class="role">Built through the Canvas Authoring MCP, verified with Playwright</text>
+<rect y="160" width="3" height="30" fill="#86EFAC"><animate attributeName="x" values="86;826;826;86" keyTimes="0;0.25;0.85;1" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/></rect>
+<rect x="80" y="214" width="0" height="4" rx="2" fill="#86EFAC"><animate attributeName="width" values="0;260;260" keyTimes="0;0.15;1" dur="4s" fill="freeze"/></rect>
+</svg>

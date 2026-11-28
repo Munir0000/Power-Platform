@@ -1,0 +1,7 @@
+EditorState:
+  ScreensOrder:
+    - scrOrder
+  ComponentDefinitionsOrder:
+    - cmpSideNav
+    - cmpHeader
+    - cmpStepBar

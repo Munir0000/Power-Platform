@@ -117,6 +117,7 @@ Code App · React · TypeScript · Dataverse
 
 | Project | What it is | Stack |
 | --- | --- | --- |
+| [GRN Order Screen](./grn-order-screen) | Retail order screen rebuilt from an architect's design as a responsive Canvas app on Dataverse, authored through the Canvas Authoring MCP with Claude Code and verified end to end with Playwright | Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright |
 | [Asset Register](./asset-register) | Code app for tracking equipment, sites and 1–5 condition checks, with server-side filtering and a per-site overview | Code App · React · TypeScript · Dataverse |
 | [Portfolio Solution](./solution) | Unpacked Dataverse solution behind the Asset Register: tables, choices, three security roles, a secured cost column and the packaged app | Dataverse · Solution Packager |
 | [Service Desk](./service-desk) | Case management with four no-code business rules, a branching business process flow (Approve or Diagnose) and role-based security. Built with Claude Code and the model-apps plugin, with the rules and process flow built by hand | Model-driven · Dataverse · BPF · Business Rules · Claude Code |

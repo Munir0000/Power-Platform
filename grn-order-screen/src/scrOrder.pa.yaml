@@ -1,0 +1,1446 @@
+Screens:
+  scrOrder:
+    Properties:
+      Fill: =ThemeColors.PageBg
+    Children:
+      - conOrderRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =ThemeColors.PageBg
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Horizontal
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =Parent.Width
+          Children:
+            - cmpOrderSideNav:
+                Control: CanvasComponent
+                ComponentName: cmpSideNav
+                Properties:
+                  Height: =Parent.Height
+                  SelectedKey: ="calendar"
+                  Visible: =!IsPhone
+                  Width: =Sizes.NavWidth
+            - conOrderNavDivider:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =ThemeColors.Divider
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =!IsPhone
+                  Width: =1 * Scale
+            - conOrderMain:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cmpOrderHeader:
+                      Control: CanvasComponent
+                      ComponentName: cmpHeader
+                      Properties:
+                        Height: =Sizes.HeaderHeight
+                        OnBack: =Notify("Promotion is the previous step and isn't part of this order demo.", NotificationType.Information)
+                        OnCustomer360: =Notify("Customer 360 isn't part of this order demo.", NotificationType.Information)
+                        OnNextStep: =Notify("Finalization is the next step and isn't part of this order demo.", NotificationType.Information)
+                        Title: =If(IsPhone, Text(VisitStart, "mmm d") & " · " & Text(VisitStart, "hh:mm") & "–" & Text(VisitEnd, "hh:mm"), IsCompact, Text(VisitStart, "mmm d, yyyy hh:mm") & "–" & Text(VisitEnd, "hh:mm"), Text(VisitStart, "mmmm d, yyyy hh:mm") & " – " & Text(VisitEnd, "hh:mm"))
+                        Width: =Parent.Width
+                  - cmpOrderStepBar:
+                      Control: CanvasComponent
+                      ComponentName: cmpStepBar
+                      Properties:
+                        CurrentStep: =CurrentStep
+                        Height: =Sizes.StepBarHeight
+                        Steps: =StepItems
+                        Width: =Parent.Width
+                  - conOrderBody:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        LayoutAlignItems: =If(IsCompact, LayoutAlignItems.Start, LayoutAlignItems.Stretch)
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =Space.M
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        LayoutOverflowY: =If(IsCompact, LayoutOverflow.Scroll, LayoutOverflow.Hide)
+                        LayoutWrap: =true
+                        PaddingBottom: =Space.M
+                        PaddingLeft: =Space.M
+                        PaddingRight: =Space.M
+                        PaddingTop: =Space.M
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                      Children:
+                        - conProductList:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =If(IsCompact, AlignInContainer.Start, AlignInContainer.Stretch)
+                              BorderColor: =ThemeColors.Border
+                              BorderThickness: =UnitsPerPx
+                              DropShadow: =DropShadow.None
+                              Fill: =ThemeColors.Surface
+                              FillPortions: =43
+                              Height: =Sizes.CompactProductListHeight
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =Space.M
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =If(IsCompact, Parent.Width - 2 * Space.M - UnitsPerPx, 0)
+                              PaddingBottom: =Space.L
+                              PaddingLeft: =Space.L
+                              PaddingRight: =Space.L
+                              PaddingTop: =Space.L
+                              RadiusBottomLeft: =Radius.L
+                              RadiusBottomRight: =Radius.L
+                              RadiusTopLeft: =Radius.L
+                              RadiusTopRight: =Radius.L
+                            Children:
+                              - conProductListHeading:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =If(IsPhone, 58, 42) * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - txtProductListTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =ThemeColors.TextPrimary
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Max(24 * Scale, (FontSize.H2) * 1.5)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingTop: =0
+                                          Size: =FontSize.H2
+                                          Text: ="Product List"
+                                    - txtProductListSubtitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =ThemeColors.TextSecondary
+                                          Font: =Font.'Segoe UI'
+                                          Height: =FontSize.Meta * If(IsPhone, 2.9, 1.5)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingTop: =0
+                                          Size: =FontSize.Meta
+                                          Text: ="Choose products to add to your order"
+                                          Wrap: =IsPhone
+                              - txtSearch:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Search products by name or product code"
+                                    Appearance: =Appearance.Outline
+                                    BasePaletteColor: =ThemeColors.Primary
+                                    Font: =Font.'Segoe UI'
+                                    Height: =Sizes.InputHeight + 4
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Placeholder: ="Search by Name or ID"
+                                    Size: =FontSize.Input
+                                    TriggerOutput: =TriggerOutput.Delayed
+                                    Type: =TextInputType.Search
+                              - conProductFilters:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =Sizes.InputHeight + 10
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =Space.M
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - drpCategory:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: ="Filter by category"
+                                          Appearance: =Appearance.Outline
+                                          BasePaletteColor: =ThemeColors.Primary
+                                          Default: =First(CategoryFilterOptions)
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          Height: =Sizes.InputHeight + 6
+                                          ItemDisplayText: =ThisItem.Label
+                                          Items: =CategoryFilterOptions
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Size: =FontSize.Input
+                                    - drpBrand:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: ="Filter by brand"
+                                          Appearance: =Appearance.Outline
+                                          BasePaletteColor: =ThemeColors.Primary
+                                          Default: =First(BrandFilterOptions)
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          Height: =Sizes.InputHeight + 6
+                                          ItemDisplayText: =ThisItem.Label
+                                          Items: =BrandFilterOptions
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Size: =FontSize.Input
+                              - galProducts:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Products"
+                                    Items: |-
+                                      =// Resolve the selected labels to choice values once; Blank = "All".
+                                      // Branch OUTSIDE Filter so every branch is a pure, fully delegable Dataverse query.
+                                      With(
+                                          {
+                                              cat: LookUp(Choices('GRN AI Product Category'), Text(Value) = drpCategory.Selected.Label).Value,
+                                              brand: LookUp(Choices('GRN AI Brand'), Text(Value) = drpBrand.Selected.Label).Value
+                                          },
+                                          SortByColumns(
+                                              If(
+                                                  IsBlank(cat) && IsBlank(brand),
+                                                      Filter(Products, StartsWith(grnai_name, txtSearch.Text) || StartsWith(grnai_productcode, txtSearch.Text)),
+                                                  IsBlank(cat),
+                                                      Filter(Products, (StartsWith(grnai_name, txtSearch.Text) || StartsWith(grnai_productcode, txtSearch.Text)) && grnai_brandchoice = brand),
+                                                  IsBlank(brand),
+                                                      Filter(Products, (StartsWith(grnai_name, txtSearch.Text) || StartsWith(grnai_productcode, txtSearch.Text)) && grnai_category = cat),
+                                                  Filter(Products, (StartsWith(grnai_name, txtSearch.Text) || StartsWith(grnai_productcode, txtSearch.Text)) && grnai_category = cat && grnai_brandchoice = brand)
+                                              ),
+                                              "grnai_productcode",
+                                              SortOrder.Ascending
+                                          )
+                                      )
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Selectable: =false
+                                    TabIndex: =0
+                                    TemplatePadding: =Space.S
+                                    TemplateSize: =If(IsPhone, 108 * Scale, Sizes.RowHeight)
+                                  Children:
+                                    - conProductRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =Parent.TemplateHeight
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =Space.L
+                                          PaddingBottom: =Space.XXS
+                                          PaddingLeft: =Space.XXS
+                                          PaddingRight: =Space.XS
+                                          PaddingTop: =Space.XXS
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - conProductCard:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                BorderColor: =ThemeColors.Divider
+                                                BorderThickness: =UnitsPerPx
+                                                DropShadow: =DropShadow.Semilight
+                                                Fill: =ThemeColors.Surface
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutGap: =Space.L
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingLeft: =Space.L
+                                                PaddingRight: =Space.M
+                                                RadiusBottomLeft: =Radius.L
+                                                RadiusBottomRight: =Radius.L
+                                                RadiusTopLeft: =Radius.L
+                                                RadiusTopRight: =Radius.L
+                                              Children:
+                                                - imgProduct:
+                                                    Control: Image
+                                                    Properties:
+                                                      AccessibleLabel: =ThisItem.grnai_name
+                                                      DisplayMode: =DisplayMode.View
+                                                      Height: =54 * Scale
+                                                      Image: =ThisItem.grnai_image.Value
+                                                      TabIndex: =0
+                                                      Width: =54 * Scale
+                                                - conProductText:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                      LayoutDirection: =LayoutDirection.Vertical
+                                                      LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                    Children:
+                                                      - txtProductName:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            AutoHeight: =true
+                                                            Color: =ThemeColors.TextPrimary
+                                                            Font: =Font.'Segoe UI'
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =Max(20 * Scale, (FontSize.Body) * 1.5)
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingTop: =0
+                                                            Size: =FontSize.Body
+                                                            Text: =ThisItem.grnai_name
+                                                      - txtProductCategory:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Color: =ThemeColors.TextMuted
+                                                            Font: =Font.'Segoe UI'
+                                                            Height: =Max(16 * Scale, (FontSize.Meta) * 1.5)
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingTop: =0
+                                                            Size: =FontSize.Meta
+                                                            Text: =Text(ThisItem.grnai_category)
+                                                      - txtProductCode:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Color: =ThemeColors.TextPrimary
+                                                            Font: =Font.'Segoe UI'
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =Max(18 * Scale, (FontSize.Body) * 1.5)
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingLeft: =0
+                                                            PaddingTop: =0
+                                                            Size: =FontSize.Body
+                                                            Text: =ThisItem.grnai_productcode
+                                          - btnAddProduct:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Add " & ThisItem.grnai_name & " to the order"
+                                                Appearance: =ButtonAppearance.Outline
+                                                BasePaletteColor: =ThemeColors.Primary
+                                                BorderColor: =ThemeColors.Primary
+                                                Color: =ThemeColors.Primary
+                                                Height: =Sizes.IconButton
+                                                Icon: ="ArrowRight"
+                                                Layout: =ButtonLayout.IconOnly
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                OnSelect: |-
+                                                  =With(
+                                                      {existing: LookUp(colCart, Code = ThisItem.grnai_productcode)},
+                                                      If(
+                                                          IsBlank(existing),
+                                                          Collect(colCart, {Code: ThisItem.grnai_productcode, Product: ThisItem, Qty: 1, UnitPrice: ThisItem.grnai_unitprice, DiscountPct: 0}),
+                                                          Patch(colCart, existing, {Qty: existing.Qty + 1})
+                                                      )
+                                                  )
+                                                RadiusBottomLeft: =Radius.M
+                                                RadiusBottomRight: =Radius.M
+                                                RadiusTopLeft: =Radius.M
+                                                RadiusTopRight: =Radius.M
+                                                Tooltip: ="Add to order"
+                                                Width: =Sizes.IconButton
+                              - txtProductsEmpty:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Align: =Align.Center
+                                    Color: =ThemeColors.TextMuted
+                                    Font: =Font.'Segoe UI'
+                                    Height: =Max(40 * Scale, (FontSize.Body) * 1.5)
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingTop: =0
+                                    Size: =FontSize.Body
+                                    Text: ="No products match your search and filters."
+                                    Visible: |-
+                                      =// Uses the count the gallery already loaded: no second Dataverse query, no row materialisation
+                                      galProducts.AllItemsCount = 0
+                        - conNewOrder:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =If(IsCompact, AlignInContainer.Start, AlignInContainer.Stretch)
+                              BorderColor: =ThemeColors.Border
+                              BorderThickness: =UnitsPerPx
+                              DropShadow: =DropShadow.None
+                              Fill: =ThemeColors.Surface
+                              FillPortions: =57
+                              Height: =Sizes.CompactOrderHeight
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6 * Scale
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =If(IsCompact, Parent.Width - 2 * Space.M - UnitsPerPx, 0)
+                              LayoutOverflowY: =If(IsCompact, LayoutOverflow.Hide, LayoutOverflow.Scroll)
+                              PaddingBottom: =Space.M + 2
+                              PaddingLeft: =Space.L
+                              PaddingRight: =Space.L
+                              PaddingTop: =Space.M + 2
+                              RadiusBottomLeft: =Radius.L
+                              RadiusBottomRight: =Radius.L
+                              RadiusTopLeft: =Radius.L
+                              RadiusTopRight: =Radius.L
+                            Children:
+                              - conNewOrderHeading:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =If(IsPhone, 58, 42) * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - txtNewOrderTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =ThemeColors.TextPrimary
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Max(24 * Scale, (FontSize.H2) * 1.5)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingTop: =0
+                                          Size: =FontSize.H2
+                                          Text: ="New Order"
+                                    - txtNewOrderSubtitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =ThemeColors.TextSecondary
+                                          Font: =Font.'Segoe UI'
+                                          Height: =FontSize.Meta * If(IsPhone, 2.9, 1.5)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingTop: =0
+                                          Size: =FontSize.Meta
+                                          Text: ="Create a new order by selecting products, quantities, and delivery details"
+                                          Wrap: =IsPhone
+                              - conOrderFormRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =If(IsPhone, 116, 54) * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =If(IsPhone, LayoutDirection.Vertical, LayoutDirection.Horizontal)
+                                    LayoutGap: =Space.L
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - conDeliveryDateField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Height: =54 * Scale
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =Space.XS
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - conDeliveryDateLabel:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                FillPortions: =0
+                                                Height: =FontSize.Label * 1.5
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                              Children:
+                                                - txtDeliveryDateLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Color: =ThemeColors.TextPrimary
+                                                      Font: =Font.'Segoe UI'
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =FontSize.Label
+                                                      Text: ="Delivery Date"
+                                                      Width: =102 * Scale
+                                                      Wrap: =false
+                                                - txtDeliveryDateReq:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: ="required"
+                                                      Color: =ThemeColors.Required
+                                                      Font: =Font.'Segoe UI'
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =FontSize.Label
+                                                      Text: ="*"
+                                                      Width: =14 * Scale
+                                          - dteDeliveryDate:
+                                              Control: ModernDatePicker
+                                              Properties:
+                                                AccessibleLabel: ="Delivery date (required)"
+                                                Appearance: =Appearance.Outline
+                                                BasePaletteColor: =ThemeColors.Primary
+                                                DefaultDate: =DateAdd(DateValue(VisitStart), 7, TimeUnit.Days)
+                                                Font: =Font.'Segoe UI'
+                                                Format: =DatePickerFormat.Short
+                                                Height: =Sizes.InputHeight
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =FontSize.Input
+                                                StartDate: =DateValue(VisitStart)
+                                                ValidationState: =If(IsBlank(Self.SelectedDate), ValidationState.Error, ValidationState.None)
+                                    - conOrderTypeField:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =Space.XS
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - conOrderTypeLabel:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                FillPortions: =0
+                                                Height: =FontSize.Label * 1.5
+                                                LayoutAlignItems: =LayoutAlignItems.Center
+                                                LayoutDirection: =LayoutDirection.Horizontal
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                              Children:
+                                                - txtOrderTypeLabel:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: =Self.Text
+                                                      Color: =ThemeColors.TextPrimary
+                                                      Font: =Font.'Segoe UI'
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =FontSize.Label
+                                                      Text: ="Order Type"
+                                                      Width: =84 * Scale
+                                                      Wrap: =false
+                                                - txtOrderTypeReq:
+                                                    Control: ModernText
+                                                    Properties:
+                                                      AccessibleLabel: ="required"
+                                                      Color: =ThemeColors.Required
+                                                      Font: =Font.'Segoe UI'
+                                                      FontWeight: =FontWeight.Semibold
+                                                      Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      PaddingBottom: =0
+                                                      PaddingLeft: =0
+                                                      PaddingRight: =0
+                                                      PaddingTop: =0
+                                                      Size: =FontSize.Label
+                                                      Text: ="*"
+                                                      Width: =14 * Scale
+                                          - drpOrderType:
+                                              Control: ModernDropdown
+                                              Properties:
+                                                AccessibleLabel: ="Order type (required)"
+                                                Appearance: =Appearance.Outline
+                                                BasePaletteColor: =ThemeColors.Primary
+                                                Default: |-
+                                                  ={Value: 'GRN AI Order Type'.'Regular Order'}
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Sizes.InputHeight
+                                                ItemDisplayText: =Text(ThisItem.Value)
+                                                Items: =Choices('GRN AI Order Type')
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Required: =true
+                                                Size: =FontSize.Input
+                              - conWarehouseField:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =54 * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =Space.XS
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - conWarehouseLabel:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =FontSize.Label * 1.5
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - txtWarehouseLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="Warehouse"
+                                                Width: =84 * Scale
+                                                Wrap: =false
+                                          - txtWarehouseReq:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="required"
+                                                Color: =ThemeColors.Required
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="*"
+                                                Width: =14 * Scale
+                                    - drpWarehouse:
+                                        Control: ModernDropdown
+                                        Properties:
+                                          AccessibleLabel: ="Warehouse (required)"
+                                          Appearance: =Appearance.Outline
+                                          BasePaletteColor: =ThemeColors.Primary
+                                          Default: =First(SortByColumns(Warehouses, "grnai_name", SortOrder.Ascending))
+                                          Font: =Font.'Segoe UI'
+                                          Height: =Sizes.InputHeight
+                                          ItemDisplayText: =ThisItem.grnai_name
+                                          Items: =SortByColumns(Warehouses, "grnai_name", SortOrder.Ascending)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Required: =true
+                                          Size: =FontSize.Input
+                              - conNotesField:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =If(IsPhone, 80, 68) * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =Space.XS
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - txtNotesLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =ThemeColors.TextPrimary
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Max(16 * Scale, (FontSize.Label) * 1.5)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingTop: =0
+                                          Size: =FontSize.Label
+                                          Text: ="Notes"
+                                    - conNotesBox:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          BorderColor: =ThemeColors.Border
+                                          BorderThickness: =UnitsPerPx
+                                          DropShadow: =DropShadow.None
+                                          Fill: =ThemeColors.Surface
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =Space.XXS
+                                          RadiusBottomLeft: =Radius.S
+                                          RadiusBottomRight: =Radius.S
+                                          RadiusTopLeft: =Radius.S
+                                          RadiusTopRight: =Radius.S
+                                        Children:
+                                          - txtNotes:
+                                              Control: ModernTextInput
+                                              Properties:
+                                                AccessibleLabel: ="Order notes, up to 500 characters"
+                                                Appearance: =Appearance.FilledLighter
+                                                BasePaletteColor: =ThemeColors.Primary
+                                                BorderThickness: =0
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                MaxLength: =NotesMax
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Placeholder: ="Add notes (e.g., special delivery instructions, store remarks)"
+                                                Size: =FontSize.Label
+                                                Type: =TextInputType.Multiline
+                                          - txtNotesCounter:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Len(txtNotes.Text) & " of " & NotesMax & " characters used"
+                                                Align: =Align.Right
+                                                Color: =If(Len(txtNotes.Text) >= NotesMax, ThemeColors.Required, ThemeColors.TextMuted)
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Max(14 * Scale, (FontSize.Meta) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingRight: =Space.S
+                                                PaddingTop: =0
+                                                Size: =FontSize.Meta
+                                                Text: =Len(txtNotes.Text) & " / " & NotesMax
+                              - conSelectedHeader:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =28 * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - txtSelectedTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =ThemeColors.TextPrimary
+                                          FillPortions: =1
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Max(26 * Scale, (FontSize.H3) * 1.5)
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingTop: =0
+                                          Size: =FontSize.H3
+                                          Text: ="Selected Products (" & CountRows(colCart) & ")"
+                                    - btnClearAll:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Remove all products from the order"
+                                          Appearance: =ButtonAppearance.Subtle
+                                          BasePaletteColor: =ThemeColors.Primary
+                                          Color: =ThemeColors.PrimaryText
+                                          DisplayMode: =If(IsEmpty(colCart), DisplayMode.Disabled, DisplayMode.Edit)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =28 * Scale
+                                          Icon: ="Delete"
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          OnSelect: =Clear(colCart)
+                                          Size: =FontSize.Label
+                                          Text: ="Clear All"
+                                          Width: =100 * Scale
+                              - conCartTable:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    BorderColor: =ThemeColors.Divider
+                                    BorderThickness: =UnitsPerPx
+                                    DropShadow: =DropShadow.None
+                                    Fill: =ThemeColors.Surface
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =186 * Scale
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =Radius.L
+                                    RadiusBottomRight: =Radius.L
+                                    RadiusTopLeft: =Radius.L
+                                    RadiusTopRight: =Radius.L
+                                  Children:
+                                    - conCartHead:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =ThemeColors.PrimarySubtle
+                                          FillPortions: =0
+                                          Height: =28 * Scale
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =Space.S
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingLeft: =Space.M
+                                          PaddingRight: =Space.M
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =Radius.L
+                                          RadiusTopRight: =Radius.L
+                                        Children:
+                                          - txtCartHeadProduct:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Color: =ThemeColors.TextPrimary
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="Product"
+                                          - txtCartHeadQty:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Center
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="Qty"
+                                                Visible: =!IsPhone
+                                                Width: =84 * Scale
+                                          - txtCartHeadUnit:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="Unit Price"
+                                                Visible: =!CartNarrow && !IsPhone
+                                                Width: =70 * Scale
+                                          - txtCartHeadDiscount:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Center
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="Discount"
+                                                Visible: =!IsPhone
+                                                Width: =76 * Scale
+                                          - txtCartHeadTotal:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Label
+                                                Text: ="Total"
+                                                Visible: =!IsPhone
+                                                Width: =74 * Scale
+                                          - txtCartHeadRemove:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Remove"
+                                                Height: =20 * Scale
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Text: =""
+                                                Visible: =!IsPhone
+                                                Width: =Sizes.IconButton
+                                    - galCart:
+                                        Control: Gallery
+                                        Variant: Vertical
+                                        Properties:
+                                          AccessibleLabel: ="Selected products"
+                                          Items: =colCart
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Selectable: =false
+                                          TabIndex: =0
+                                          TemplatePadding: =0
+                                          TemplateSize: =If(IsPhone, 100, 52) * Scale
+                                          Visible: =!IsEmpty(colCart)
+                                        Children:
+                                          - conCartRowShell:
+                                              Control: GroupContainer
+                                              Variant: AutoLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Height: =Parent.TemplateHeight
+                                                LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                LayoutDirection: =LayoutDirection.Vertical
+                                                Width: =Parent.TemplateWidth
+                                              Children:
+                                                - conCartRow:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      LayoutAlignItems: =If(IsPhone, LayoutAlignItems.Start, LayoutAlignItems.Center)
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutGap: =Space.S
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      LayoutWrap: =IsPhone
+                                                      PaddingLeft: =Space.M
+                                                      PaddingRight: =Space.M
+                                                    Children:
+                                                      - conCartProduct:
+                                                          Control: GroupContainer
+                                                          Variant: AutoLayout
+                                                          Properties:
+                                                            AlignInContainer: =If(IsPhone, AlignInContainer.Start, AlignInContainer.Stretch)
+                                                            DropShadow: =DropShadow.None
+                                                            Height: =48 * Scale
+                                                            LayoutAlignItems: =LayoutAlignItems.Center
+                                                            LayoutDirection: =LayoutDirection.Horizontal
+                                                            LayoutGap: =Space.M
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =If(IsPhone, 300 * Scale, 0)
+                                                          Children:
+                                                            - imgCartProduct:
+                                                                Control: Image
+                                                                Properties:
+                                                                  AccessibleLabel: =ThisItem.Product.grnai_name
+                                                                  DisplayMode: =DisplayMode.View
+                                                                  Height: =38 * Scale
+                                                                  Image: =ThisItem.Product.grnai_image.Value
+                                                                  TabIndex: =0
+                                                                  Width: =38 * Scale
+                                                            - conCartProductText:
+                                                                Control: GroupContainer
+                                                                Variant: AutoLayout
+                                                                Properties:
+                                                                  DropShadow: =DropShadow.None
+                                                                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                                                                  LayoutDirection: =LayoutDirection.Vertical
+                                                                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                                                                  LayoutMinHeight: =0
+                                                                  LayoutMinWidth: =0
+                                                                Children:
+                                                                  - txtCartName:
+                                                                      Control: ModernText
+                                                                      Properties:
+                                                                        AccessibleLabel: =Self.Text
+                                                                        AutoHeight: =true
+                                                                        Color: =ThemeColors.TextPrimary
+                                                                        Font: =Font.'Segoe UI'
+                                                                        FontWeight: =FontWeight.Semibold
+                                                                        Height: =Max(30 * Scale, (FontSize.Meta + 0.5) * 2.9)
+                                                                        LayoutMinHeight: =0
+                                                                        LayoutMinWidth: =0
+                                                                        PaddingBottom: =0
+                                                                        PaddingLeft: =0
+                                                                        PaddingTop: =0
+                                                                        Size: =FontSize.Meta + 0.5
+                                                                        Text: =ThisItem.Product.grnai_name
+                                                                        VerticalAlign: =VerticalAlign.Bottom
+                                                                  - txtCartCode:
+                                                                      Control: ModernText
+                                                                      Properties:
+                                                                        AccessibleLabel: =Self.Text
+                                                                        Color: =ThemeColors.TextMuted
+                                                                        Font: =Font.'Segoe UI'
+                                                                        Height: =Max(14 * Scale, (FontSize.Meta - 0.5) * 1.5)
+                                                                        LayoutMinHeight: =0
+                                                                        LayoutMinWidth: =0
+                                                                        PaddingBottom: =0
+                                                                        PaddingLeft: =0
+                                                                        PaddingTop: =0
+                                                                        Size: =FontSize.Meta - 0.5
+                                                                        Text: =ThisItem.Code
+                                                      - numCartQty:
+                                                          Control: ModernNumberInput
+                                                          Properties:
+                                                            AccessibleLabel: ="Quantity of " & ThisItem.Product.grnai_name
+                                                            Align: =Align.Center
+                                                            Appearance: =Appearance.Outline
+                                                            BasePaletteColor: =ThemeColors.Primary
+                                                            Default: =ThisItem.Qty
+                                                            Font: =Font.'Segoe UI'
+                                                            Height: =Sizes.InputHeight
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            Max: =9999
+                                                            Min: =1
+                                                            OnChange: |-
+                                                              =Patch(colCart, LookUp(colCart, Code = ThisItem.Code), {Qty: Max(1, RoundDown(Coalesce(Self.Value, 1), 0))})
+                                                            Precision: =DecimalPrecision.'0'
+                                                            Size: =FontSize.Label
+                                                            Width: =84 * Scale
+                                                      - txtCartUnitPrice:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Align: =Align.Right
+                                                            Color: =ThemeColors.TextPrimary
+                                                            Font: =Font.'Segoe UI'
+                                                            Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingTop: =0
+                                                            Size: =FontSize.Label
+                                                            Text: =Money(ThisItem.UnitPrice)
+                                                            Visible: =!CartNarrow && !IsPhone
+                                                            Width: =70 * Scale
+                                                      - drpCartDiscount:
+                                                          Control: ModernDropdown
+                                                          Properties:
+                                                            AccessibleLabel: ="Discount for " & ThisItem.Product.grnai_name
+                                                            Appearance: =Appearance.Outline
+                                                            BasePaletteColor: =ThemeColors.Primary
+                                                            Default: |-
+                                                              ={Value: ThisItem.DiscountPct * 100}
+                                                            Font: =Font.'Segoe UI'
+                                                            Height: =Sizes.InputHeight
+                                                            ItemDisplayText: =ThisItem.Value & "%"
+                                                            Items: =DiscountOptions
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            OnChange: |-
+                                                              =Patch(colCart, LookUp(colCart, Code = ThisItem.Code), {DiscountPct: Self.Selected.Value / 100})
+                                                            Size: =FontSize.Label
+                                                            Width: =76 * Scale
+                                                      - txtCartLineTotal:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: =Self.Text
+                                                            Align: =Align.Right
+                                                            Color: =ThemeColors.TextPrimary
+                                                            Font: =Font.'Segoe UI'
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =Max(20 * Scale, (FontSize.Label) * 1.5)
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            PaddingBottom: =0
+                                                            PaddingTop: =0
+                                                            Size: =FontSize.Label
+                                                            Text: =Money(LineTotal(ThisItem.Qty, ThisItem.UnitPrice, ThisItem.DiscountPct))
+                                                            Width: =74 * Scale
+                                                      - btnCartRemove:
+                                                          Control: ModernButton
+                                                          Properties:
+                                                            AccessibleLabel: ="Remove " & ThisItem.Product.grnai_name
+                                                            Appearance: =ButtonAppearance.Subtle
+                                                            BasePaletteColor: =ThemeColors.Primary
+                                                            Color: =ThemeColors.TextSecondary
+                                                            Height: =Sizes.IconButton
+                                                            Icon: ="Dismiss"
+                                                            Layout: =ButtonLayout.IconOnly
+                                                            LayoutMinHeight: =0
+                                                            LayoutMinWidth: =0
+                                                            OnSelect: |-
+                                                              =With({code: ThisItem.Code}, RemoveIf(colCart, Code = code))
+                                                            Tooltip: ="Remove"
+                                                            Width: =Sizes.IconButton
+                                                - conCartRowDivider:
+                                                    Control: GroupContainer
+                                                    Variant: AutoLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      Fill: =ThemeColors.Divider
+                                                      FillPortions: =0
+                                                      Height: =1 * Scale
+                                                      LayoutDirection: =LayoutDirection.Horizontal
+                                                      LayoutMinHeight: =0
+                                                      LayoutMinWidth: =0
+                                                      RadiusBottomLeft: =0
+                                                      RadiusBottomRight: =0
+                                                      RadiusTopLeft: =0
+                                                      RadiusTopRight: =0
+                                    - conCartEmpty:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =Space.XS
+                                          LayoutJustifyContent: =LayoutJustifyContent.Center
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Visible: =IsEmpty(colCart)
+                                        Children:
+                                          - icoCartEmpty:
+                                              Control: ModernIcon
+                                              Properties:
+                                                AccessibleLabel: ="Empty cart"
+                                                Height: =32 * Scale
+                                                Icon: ="Cart"
+                                                IconColor: =ThemeColors.StepLine
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Width: =32 * Scale
+                                          - txtCartEmptyTitle:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Center
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =Max(20 * Scale, (FontSize.Body) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Body
+                                                Text: ="No products added yet"
+                                                Width: =320 * Scale
+                                          - txtCartEmptyHint:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Center
+                                                Color: =ThemeColors.TextMuted
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Max(18 * Scale, (FontSize.Meta) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Meta
+                                                Text: ="Use the arrow next to a product to add it to this order."
+                                                Width: =320 * Scale
+                              - conTotals:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.End
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =76 * Scale
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =Space.XXS
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Width: =340 * Scale
+                                  Children:
+                                    - conSubtotalRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =22 * Scale
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingLeft: =Space.S
+                                          PaddingRight: =Space.S
+                                        Children:
+                                          - txtSubtotalLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Color: =ThemeColors.TextPrimary
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Max(22 * Scale, (FontSize.Input) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Input
+                                                Text: ="Subtotal"
+                                          - txtSubtotalValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Max(22 * Scale, (FontSize.Input) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Input
+                                                Text: =Money(Coalesce(Sum(colCart, LineTotal(Qty, UnitPrice, DiscountPct)), 0))
+                                                Width: =130 * Scale
+                                    - conTaxRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          Height: =22 * Scale
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingLeft: =Space.S
+                                          PaddingRight: =Space.S
+                                        Children:
+                                          - txtTaxLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Color: =ThemeColors.TextPrimary
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Max(22 * Scale, (FontSize.Input) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Input
+                                                Text: ="Tax (" & TaxRate * 100 & "%)"
+                                          - txtTaxValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Max(22 * Scale, (FontSize.Input) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Input
+                                                Text: =Money(TaxAmount(Coalesce(Sum(colCart, LineTotal(Qty, UnitPrice, DiscountPct)), 0)))
+                                                Width: =130 * Scale
+                                    - conGrandTotalRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =ThemeColors.PrimarySoft
+                                          FillPortions: =0
+                                          Height: =28 * Scale
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingLeft: =Space.S
+                                          PaddingRight: =Space.S
+                                          RadiusBottomLeft: =Radius.S
+                                          RadiusBottomRight: =Radius.S
+                                          RadiusTopLeft: =Radius.S
+                                          RadiusTopRight: =Radius.S
+                                        Children:
+                                          - txtGrandTotalLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Color: =ThemeColors.TextPrimary
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                Height: =Max(24 * Scale, (FontSize.Total) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Total
+                                                Text: ="Grand Total"
+                                          - txtGrandTotalValue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                Color: =ThemeColors.TextPrimary
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Bold
+                                                Height: =Max(24 * Scale, (FontSize.Total) * 1.5)
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                PaddingBottom: =0
+                                                PaddingTop: =0
+                                                Size: =FontSize.Total
+                                                Text: =Money(GrandTotal(Coalesce(Sum(colCart, LineTotal(Qty, UnitPrice, DiscountPct)), 0)))
+                                                Width: =130 * Scale
+                              - btnCreateOrder:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Create order"
+                                    AlignInContainer: =AlignInContainer.End
+                                    BasePaletteColor: =ThemeColors.Primary
+                                    DisplayMode: |-
+                                      =If(
+                                          !IsBlank(dteDeliveryDate.SelectedDate) && !IsBlank(drpOrderType.Selected) &&
+                                          !IsBlank(drpWarehouse.Selected) && !IsEmpty(colCart) && !gblSaving,
+                                          DisplayMode.Edit,
+                                          DisplayMode.Disabled
+                                      )
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =Sizes.ButtonHeight + 2
+                                    Icon: ="Checkmark"
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =If(
+                                          IsBlank(dteDeliveryDate.SelectedDate) || IsBlank(drpOrderType.Selected) || IsBlank(drpWarehouse.Selected) || IsEmpty(colCart),
+                                          Notify("Fill in Delivery Date, Order Type and Warehouse, and add at least one product.", NotificationType.Warning),
+                                          Set(gblSaving, true);
+                                          With(
+                                              {sub: Sum(colCart, LineTotal(Qty, UnitPrice, DiscountPct))},
+                                              IfError(
+                                                  // 1) Order header
+                                                  Set(
+                                                      gblLastOrder,
+                                                      Patch(
+                                                          'Sales Orders (GRN)',
+                                                          Defaults('Sales Orders (GRN)'),
+                                                          {
+                                                              grnai_deliverydate: dteDeliveryDate.SelectedDate,
+                                                              grnai_ordertype: drpOrderType.Selected.Value,
+                                                              grnai_Warehouse: drpWarehouse.Selected,
+                                                              grnai_notes: txtNotes.Text,
+                                                              grnai_subtotal: sub,
+                                                              grnai_tax: TaxAmount(sub),
+                                                              grnai_grandtotal: GrandTotal(sub)
+                                                          }
+                                                      )
+                                                  );
+                                                  // 2) All lines in one call: base records (defaults) paired with change records
+                                                  Patch(
+                                                      'Sales Order Lines',
+                                                      ForAll(colCart, Defaults('Sales Order Lines')),
+                                                      ForAll(
+                                                          colCart,
+                                                          {
+                                                              grnai_name: Code & " – " & Product.grnai_name,
+                                                              grnai_Order: gblLastOrder,
+                                                              grnai_Product: Product,
+                                                              grnai_qty: Qty,
+                                                              grnai_unitprice: UnitPrice,
+                                                              grnai_discountpct: DiscountPct,
+                                                              grnai_linetotal: LineTotal(Qty, UnitPrice, DiscountPct)
+                                                          }
+                                                      )
+                                                  );
+                                                  // 3) Success: confirm with the order number, then reset the form
+                                                  Notify("Order " & gblLastOrder.grnai_name & " created with " & CountRows(colCart) & " lines.", NotificationType.Success);
+                                                  Clear(colCart);
+                                                  Reset(txtNotes);
+                                                  Reset(dteDeliveryDate);
+                                                  Reset(drpOrderType);
+                                                  Reset(drpWarehouse),
+                                                  Notify("The order couldn't be created. " & FirstError.Message, NotificationType.Error)
+                                              )
+                                          );
+                                          Set(gblSaving, false)
+                                      )
+                                    RadiusBottomLeft: =Radius.M
+                                    RadiusBottomRight: =Radius.M
+                                    RadiusTopLeft: =Radius.M
+                                    RadiusTopRight: =Radius.M
+                                    Size: =FontSize.Button
+                                    Text: ="Create Order"
+                                    Width: =156 * Scale
