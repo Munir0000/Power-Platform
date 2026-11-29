@@ -2,7 +2,7 @@
   <img src="../assets/readme/banners/grn-order-screen-manual.svg" alt="GRN Order Screen, hand-built: a Canvas app built step by step in Power Apps Studio and verified with Playwright" width="100%">
 </p>
 
-**The same retail order screen as [grn-order-screen](../grn-order-screen), built by hand in Power Apps Studio on its own Dataverse tables: three layouts (desktop, tablet, phone), named-formula theming, reusable components, and an order flow verified end to end in the published app.**
+**The same retail order screen as [grn-order-screen-ai](../grn-order-screen-ai), built by hand in Power Apps Studio on its own Dataverse tables: three layouts (desktop, tablet, phone), named-formula theming, reusable components, and an order flow verified end to end in the published app.**
 
 <p>
   <img src="https://img.shields.io/badge/Canvas%20App-742774?style=flat-square" alt="Canvas App">
@@ -116,7 +116,7 @@ All captured at 2× from the published app, with the Power Apps header and app n
 | Canvas app | GRN Order Screen |
 | Model-driven app | GRN Admin (with its site map) |
 | Tables used by the app | `grn_retailproduct` · `grn_retailorder` · `grn_retailorderline` |
-| Also in the solution | The four `grnai_*` tables of the [AI-built version](../grn-order-screen), added without their subcomponents |
+| Also in the solution | The four `grnai_*` tables of the [AI-built version](../grn-order-screen-ai), added without their subcomponents |
 | Publisher | GRN Retail (prefix `grn`) |
 
 The Playwright scripts that took every image are in [`tests/`](tests).

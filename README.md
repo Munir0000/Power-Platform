@@ -86,7 +86,7 @@ This is my **public workshop**. I've spent 5+ years shipping Microsoft business 
 
 ## ⭐ Featured build: GRN Order Screen (AI-built)
 
-<a href="./grn-order-screen"><img src="./grn-order-screen/docs/images/view-desktop.webp" alt="GRN order screen, published Canvas app on desktop" width="100%"></a>
+<a href="./grn-order-screen-ai"><img src="./grn-order-screen-ai/docs/images/view-desktop.webp" alt="GRN order screen, published Canvas app on desktop" width="100%"></a>
 
 <table>
 <tr>
@@ -106,8 +106,8 @@ An architect's order-screen design rebuilt as a **Canvas app on Dataverse**, aut
 Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright
 
 **Explore**
-📂 [Showcase and screenshots](./grn-order-screen)
-🎬 [Order flow GIF](./grn-order-screen/docs/images/order-flow.gif)
+📂 [Showcase and screenshots](./grn-order-screen-ai)
+🎬 [Order flow GIF](./grn-order-screen-ai/docs/images/order-flow.gif)
 
 </td>
 </tr>
@@ -179,7 +179,7 @@ Code App · React · TypeScript · Dataverse
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| [GRN Order Screen](./grn-order-screen) | Retail order screen rebuilt from an architect's design as a responsive Canvas app on Dataverse, authored through the Canvas Authoring MCP with Claude Code and verified end to end with Playwright | Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright |
+| [GRN Order Screen](./grn-order-screen-ai) | Retail order screen rebuilt from an architect's design as a responsive Canvas app on Dataverse, authored through the Canvas Authoring MCP with Claude Code and verified end to end with Playwright | Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright |
 | [GRN Order Screen (hand-built)](./grn-order-screen-manual) | The same retail order screen built by hand in Power Apps Studio on its own Dataverse tables, with desktop, tablet and phone layouts and an order flow verified with Playwright | Canvas · Dataverse · Power Fx · Playwright |
 | [Asset Register](./asset-register) | Code app for tracking equipment, sites and 1–5 condition checks, with server-side filtering and a per-site overview | Code App · React · TypeScript · Dataverse |
 | [Portfolio Solution](./solution) | Unpacked Dataverse solution behind the Asset Register: tables, choices, three security roles, a secured cost column and the packaged app | Dataverse · Solution Packager |
