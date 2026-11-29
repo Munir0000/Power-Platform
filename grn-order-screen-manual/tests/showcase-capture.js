@@ -8,7 +8,9 @@ async page => {
   const OUT = 'showcase-raw';
   const log = [];
   const RUN_VIEWS = true;
-  const RUN_FLOW = false; // set to true to rerun the flow (creates an order)
+  const RUN_FLOW = true; // walk the order flow at 1440 x 900
+  const CREATE_ORDER = false; // true also clicks Create Order (creates one real order + its lines)
+  const RUN_PHONE = true;
 
   const app = () => page.frames().find(x => x.url().includes('runtime-app'));
   const ctl = (name, i = 0) => app().locator(`[data-control-name="${name}"]`).nth(i);
@@ -21,10 +23,19 @@ async page => {
     await ctl('btnCreateOrder').waitFor({ timeout: 90000 });
     await settle(5000);
     // the player's "Developer environment" message bar overlays the app header; close it or wait until it hides
+    // it can appear a few seconds after load, so watch for it, then click its visible Close button
     const bar = page.getByText(/Developer environment/i).first();
-    if (await bar.isVisible().catch(() => false)) {
-      await page.locator('button[aria-label*="Close" i], button[aria-label*="Dismiss" i]').first().click({ timeout: 3000 }).catch(() => {});
-      await bar.waitFor({ state: 'hidden', timeout: 30000 }).catch(() => {});
+    for (let i = 0; i < 10; i++) {
+      if (await bar.isVisible().catch(() => false)) {
+        const closes = page.locator('button[aria-label="Close"]');
+        for (let j = 0; j < await closes.count(); j++) {
+          const b = closes.nth(j); const box = await b.boundingBox().catch(() => null);
+          if (box && box.y > 30 && box.y < 200) { await b.click().catch(() => {}); break; }
+        }
+        await bar.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+        break;
+      }
+      await settle(1000);
     }
     // close any other player message bar (e.g. a runtime error toast) so it doesn't cover the app header;
     // the message text is returned in the log so nothing is hidden silently
@@ -67,10 +78,9 @@ async page => {
     await shot('flow-01-seed-cart');
     log.push(`seed: ${await ctl('lblSubValue').innerText()} / ${await ctl('lblTaxValue').innerText()} / ${await ctl('lblGrandValue').innerText()}`);
 
-    // search
-    // search matches the start of the name or the product code
+    // search (matches anywhere in the name or the product code)
     await ctl('txtSearch').locator('input').click();
-    await ctl('txtSearch').locator('input').pressSequentially('Flavored', { delay: 60 });
+    await ctl('txtSearch').locator('input').pressSequentially('Vanilla', { delay: 60 });
     await settle(4000);
     await shot('flow-02-search');
     log.push(`search rows: ${await app().locator('[data-control-name="lblProdName"]').count()}`);
@@ -103,7 +113,9 @@ async page => {
     await shot('flow-05-ready');
     log.push(`ready: ${await ctl('lblNotesCount').innerText()} / ${await ctl('lblGrandValue').innerText()}`);
 
-    // create order (creates one order + lines in Dataverse)
+  }
+  // create order (creates one order + lines in Dataverse)
+  if (RUN_FLOW && CREATE_ORDER) {
     await ctl('btnCreateOrder').click();
     const note = page.frames().map(f => f.getByText(/order .*created|created|saved/i).first());
     for (let i = 0; i < 40; i++) {
@@ -117,6 +129,19 @@ async page => {
     await settle(9000);
     await shot('flow-07-empty');
     log.push(`after save: ${await ctl('lblSelected').innerText()} / ${await ctl('lblGrandValue').innerText()}`);
+  }
+
+  // ---- 3. Phone close-ups: cart lines, then the empty cart after Clear All (nothing is saved) ----
+  if (RUN_PHONE) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await load();
+    await ctl('lblSelected').scrollIntoViewIfNeeded(); await settle(1500);
+    await shot('flow-08-phone-cart');
+    await ctl('btnClearAll').click(); await settle(2000);
+    await ctl('conCartEmpty').scrollIntoViewIfNeeded(); await settle(1000);
+    await page.screenshot({ path: `${OUT}/flow-09-phone-empty.png` });
+    log.push(`phone empty state visible: ${await ctl('conCartEmpty').isVisible()}`);
+    await page.setViewportSize({ width: 1440, height: 900 });
   }
   return log.join(' | ');
 }

@@ -31,12 +31,12 @@
 | Step | |
 |---|---|
 | **1 · Open the order step.** The cart starts with three products and reproduces the design's totals exactly. | <img src="docs/images/flow-01-seed-cart.webp" alt="Seed cart with totals 327.15, 35.99 and 363.14"> |
-| **2 · Find a product.** Search by the start of a product name or by product code; category and brand filters sit underneath. | <img src="docs/images/flow-02-search.webp" alt="Search for Flavored returns the Vanilla product"> |
+| **2 · Find a product.** Search matches any part of a product name or code; category and brand filters sit underneath. | <img src="docs/images/flow-02-search.webp" alt="Search for Vanilla returns the Vanilla product"> |
 | **3 · Add it to the order.** The arrow button adds the product as a new cart line and the count goes to 4. | <img src="docs/images/flow-03-added.webp" alt="Vanilla added as the fourth cart line"> |
 | **4 · Set quantity and discount.** The + button raises the quantity; each line has its own discount (0, 5, 10 or 15%). | <img src="docs/images/flow-04-discount.webp" alt="Discount list open on the Vanilla line"> |
 | **5 · Add delivery details.** Delivery date, order type, warehouse and notes with a live 0/500 counter. The new line is $25.65 (3 × $9.50 − 10%) and the totals follow. | <img src="docs/images/flow-05-ready.webp" alt="Notes filled in, grand total 391.61"> |
-| **6 · Create the order.** The order and its lines are saved to Dataverse and a confirmation shows the order number and total. | <img src="docs/images/flow-06-order-created.webp" alt="Order ORD--01004 created for 391.61"> |
-| **7 · Ready for the next order.** The cart clears, totals return to $0.00 and Create Order is disabled until a product is added. | <img src="docs/images/flow-07-empty.webp" alt="Empty cart with zero totals and a disabled Create Order button"> |
+| **6 · Create the order.** The order and its lines are saved to Dataverse and a confirmation shows the order number and total. | <img src="docs/images/flow-06-order-created.webp" alt="Order ORD-01007 created for 391.61"> |
+| **7 · Ready for the next order.** The cart clears and shows an empty-cart message, totals return to $0.00 and Create Order is disabled until a product is added. | <img src="docs/images/flow-07-empty.webp" alt="Empty cart message with zero totals and a disabled Create Order button"> |
 | **8 · Saved in Dataverse.** Each order line with its quantity, price, discount and line total. | <img src="docs/images/data-order-lines.webp" alt="Retail Order Line table data in Dataverse"> |
 
 ## 2. Results
@@ -44,10 +44,11 @@
 | | |
 |---|---|
 | ✅ **Exact totals** | The starting cart reproduces the design: $118.75 + $158.00 + $50.40 → **$327.15 · $35.99 · $363.14**, the same at all 4 screen sizes |
-| ✅ **Order saved correctly** | `ORD--01004`: subtotal $352.80, tax $38.81, grand total **$391.61**, with 4 lines whose quantities, prices, discounts and line totals match the screen (read back through the Dataverse Web API) |
+| ✅ **Order saved correctly** | `ORD-01007`: subtotal $352.80, tax $38.81, grand total **$391.61**, with 4 lines whose quantities, prices, discounts and line totals match the screen (read back through the Dataverse Web API) |
 | ✅ **Per-line discount** | Setting 10% on the new line changes it from $28.50 to $25.65 and updates the order totals at once |
 | ✅ **Three layouts** | Desktop side by side, tablet stacked with an icon rail, phone with a bottom nav bar and wrapped cart lines |
-| ✅ **Clean reset** | After saving, the cart and totals reset and Create Order is disabled until the next product is added |
+| ✅ **Clean reset** | After saving or Clear All, the cart shows an empty-cart message, totals reset and Create Order is disabled until the next product is added |
+| ✅ **No runtime errors** | Phone, tablet and desktop each load with no error message from the player |
 | ✅ **Theming in one place** | Colours, the tax rate, icons and breakpoints are named formulas in `App.Formulas` (`nfTheme`, `nfTaxRate`, `nfIcons`, `nfIsPhone` / `nfIsTablet` / `nfIsDesktop`) |
 
 **How it was built.** By hand in Power Apps Studio, step by step: Dataverse tables first, then `App.Formulas`, two components (`cmpSideNav`, `cmpStepper`) and the order screen in auto-layout containers.
@@ -86,9 +87,14 @@ All captured at 2× from the published app, with the Power Apps header and app n
 
 | | |
 |---|---|
-| <img src="docs/images/flow-02-search.webp" alt="Search by name"> **Search, category and brand filters** on the product list | <img src="docs/images/flow-04-discount.webp" alt="Discount list on a cart line"> **Per-line discount**, totals update instantly |
+| <img src="docs/images/flow-02-search.webp" alt="Search by name"> **Search anywhere in the name or code, plus category and brand filters** on the product list | <img src="docs/images/flow-04-discount.webp" alt="Discount list on a cart line"> **Per-line discount**, totals update instantly |
 
-<p align="center"><img src="docs/images/flow-08-phone-cart.webp" alt="Phone cart with wrapped lines" width="320"><br><b>Phone cart:</b> lines wrap, quantity and discount stay usable</p>
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/images/flow-08-phone-cart.webp" alt="Phone cart with wrapped lines" width="300"><br><b>Phone cart:</b> lines wrap, quantity and discount stay usable</td>
+<td width="50%" align="center"><img src="docs/images/flow-09-phone-empty.webp" alt="Phone empty cart message above the totals" width="300"><br><b>Empty cart:</b> a message replaces the lines after Clear All or a saved order</td>
+</tr>
+</table>
 
 **Table data in Dataverse**
 

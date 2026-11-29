@@ -26,6 +26,20 @@ async page => {
     }
   }
 
+  async function closeToasts() {
+    // maker-portal notifications (e.g. "Publish successful") sit over the top-right of the page
+    const toast = page.getByText(/Publish successful|successfully/i).first();
+    for (let i = 0; i < 3 && await toast.isVisible().catch(() => false); i++) {
+      const tb = await toast.boundingBox();
+      const closes = page.locator('button[aria-label*="Close" i], button[aria-label*="Dismiss" i]');
+      for (let j = 0; j < await closes.count(); j++) {
+        const b = await closes.nth(j).boundingBox().catch(() => null);
+        if (b && tb && Math.abs(b.y - tb.y) < 40 && b.x > tb.x) { await closes.nth(j).click(); break; }
+      }
+      await page.waitForTimeout(800);
+    }
+  }
+
   for (const t of tables) {
     await page.goto(`${base}/entities/${t.id}`, { waitUntil: 'load' });
     const card = page.getByText(/columns and data/i).first();
@@ -41,6 +55,8 @@ async page => {
     await page.mouse.wheel(0, -40);
     await page.waitForTimeout(1200);
     await page.keyboard.press('Escape'); // close any flyout panel that opened
+    await closeToasts();
+    await page.mouse.move(1300, 200); // park the pointer away from the grid so no cell shows its edit state
     await page.waitForTimeout(800);
     await page.screenshot({ path: `showcase-raw/${t.name}.png` });
     log.push(`${t.name}: ${(await rows.count()) - 1} rows visible`);
@@ -50,6 +66,7 @@ async page => {
   await page.getByText(/Canvas app|GRN Order Screen/i).first().waitFor({ timeout: 60000 }).catch(() => {});
   await collapseNav();
   await page.waitForTimeout(4000);
+  await closeToasts();
   await page.screenshot({ path: 'showcase-raw/solution.png' });
   log.push('solution captured');
   return log.join(' | ');
