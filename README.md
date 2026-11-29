@@ -84,6 +84,37 @@ This is my **public workshop**. I've spent 5+ years shipping Microsoft business 
 
 ---
 
+## ⭐ Featured build: GRN Order Screen (AI-built)
+
+<a href="./grn-order-screen"><img src="./grn-order-screen/docs/images/hero-desktop.webp" alt="GRN order screen, published Canvas app on desktop" width="100%"></a>
+
+<table>
+<tr>
+<td width="60%" valign="top">
+
+An architect's order-screen design rebuilt as a **Canvas app on Dataverse**, authored end to end by **Claude Code through the Canvas Authoring MCP server**.
+
+- 📐 **Matches the reference** and stays responsive on desktop, tablet and phone: 0 truncated text, 0 overflow across 6 viewports (Playwright-measured).
+- 🧱 **Design tokens, UDFs and reusable components** in `App.Formulas`; AutoLayout only, Modern controls, no hard-coded values.
+- ⚡ **Fully delegable search** and a bulk `Patch` order create with `IfError`; app checker and accessibility both at **0**.
+- 🧪 **14/14 end-to-end assertions** in Playwright, with the order and its lines verified in Dataverse.
+
+</td>
+<td width="40%" valign="top">
+
+**Stack**
+Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright
+
+**Explore**
+📂 [Showcase and screenshots](./grn-order-screen)
+🎬 [Order flow GIF](./grn-order-screen/docs/images/order-flow.gif)
+
+</td>
+</tr>
+</table>
+
+---
+
 ## ⭐ Featured build: Asset Register
 
 <table>
