@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26112.144" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.144" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00144">
+  <SolutionManifest>
+    <UniqueName>GRNRetailOrder</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="GRN Retail Order" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>GRNRetail</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="GRN Retail" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>grn</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>80851</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="grn_retailorder" behavior="0" />
+      <RootComponent type="1" schemaName="grn_retailorderline" behavior="0" />
+      <RootComponent type="1" schemaName="grn_retailproduct" behavior="0" />
+      <RootComponent type="1" schemaName="grnai_product" behavior="1" />
+      <RootComponent type="1" schemaName="grnai_salesorder" behavior="1" />
+      <RootComponent type="1" schemaName="grnai_salesorderline" behavior="1" />
+      <RootComponent type="1" schemaName="grnai_warehouse" behavior="1" />
+      <RootComponent type="300" schemaName="grn_grnorderscreen_2ded5" behavior="0" />
+      <RootComponent type="431" schemaName="grn_retailproduct grn_image" behavior="0" />
+      <RootComponent type="432" schemaName="grn_retailproduct" behavior="0" />
+      <RootComponent type="62" schemaName="grn_GRNAdmin" behavior="0" />
+      <RootComponent type="80" schemaName="grn_GRNAdmin" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="grnai_product" displayName="Product" solution="Active" />
+        <Dependent type="1" schemaName="grnai_product" displayName="Product" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="grnai_salesorder" displayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="1" schemaName="grnai_salesorder" displayName="Sales Order (GRN)" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="grnai_salesorderline" displayName="Sales Order Line" solution="Active" />
+        <Dependent type="1" schemaName="grnai_salesorderline" displayName="Sales Order Line" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="grnai_warehouse" displayName="Warehouse" solution="Active" />
+        <Dependent type="1" schemaName="grnai_warehouse" displayName="Warehouse" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="createdon" displayName="Created On" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="createdon" displayName="Created On" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" solution="Active" />
+        <Dependent type="26" schemaName="Active Warehouses" displayName="Active Warehouses" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" id="{0581c260-c2f5-4d77-a037-826f4d29343c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_brandchoice" displayName="Brand" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_category" displayName="Category" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_code" displayName="Code" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" solution="Active" />
+        <Dependent type="26" schemaName="Active Warehouses" displayName="Active Warehouses" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" id="{0581c260-c2f5-4d77-a037-826f4d29343c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_deliverydate" displayName="Delivery Date" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_discountpct" displayName="Discount %" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_grandtotal" displayName="Grand Total" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_linetotal" displayName="Line Total" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_name" displayName="Name" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_name" displayName="Order Number" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_name" displayName="Name" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_name" displayName="Name" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" solution="Active" />
+        <Dependent type="26" schemaName="Active Warehouses" displayName="Active Warehouses" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" id="{0581c260-c2f5-4d77-a037-826f4d29343c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_order" displayName="Order" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_ordertype" displayName="Order Type" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_product" displayName="Product" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_productcode" displayName="Product Code" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_productid" displayName="Product" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_qty" displayName="Quantity" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_salesorderid" displayName="Sales Order (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_salesorderlineid" displayName="Sales Order Line" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_subtotal" displayName="Subtotal" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_tax" displayName="Tax" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_unitprice" displayName="Unit Price" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_unitprice" displayName="Unit Price" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_warehouse" displayName="Warehouse" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="grnai_warehouseid" displayName="Warehouse" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" solution="Active" />
+        <Dependent type="26" schemaName="Active Warehouses" displayName="Active Warehouses" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" id="{0581c260-c2f5-4d77-a037-826f4d29343c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="grnai_product" parentDisplayName="Product" solution="Active" />
+        <Dependent type="26" schemaName="Active Products" displayName="Active Products" parentSchemaName="grnai_product" parentDisplayName="Product" id="{08799112-7b52-45ed-aaa9-9f301c89a104}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Orders (GRN)" displayName="Active Sales Orders (GRN)" parentSchemaName="grnai_salesorder" parentDisplayName="Sales Order (GRN)" id="{76c668e6-4968-4836-b06c-244a67607376}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" solution="Active" />
+        <Dependent type="26" schemaName="Active Sales Order Lines" displayName="Active Sales Order Lines" parentSchemaName="grnai_salesorderline" parentDisplayName="Sales Order Line" id="{6207ebe5-9d57-4c50-a7f8-57c91b0b51ff}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" solution="Active" />
+        <Dependent type="26" schemaName="Active Warehouses" displayName="Active Warehouses" parentSchemaName="grnai_warehouse" parentDisplayName="Warehouse" id="{0581c260-c2f5-4d77-a037-826f4d29343c}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="grn_GRNAdmin" displayName="GRN Admin" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.Grid.GridControl" displayName="MscrmControls.Grid.GridControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
+          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        </Required>
+        <Dependent type="60" displayName="Information" parentDisplayName="Retail Order" id="{78522456-0aa7-4b90-8bfe-b4e76597c07f}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=grn_GRNAdmin,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="grn_GRNAdmin" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

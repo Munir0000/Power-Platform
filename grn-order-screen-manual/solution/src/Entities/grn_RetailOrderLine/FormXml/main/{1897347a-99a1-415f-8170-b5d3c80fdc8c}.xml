@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1897347a-99a1-415f-8170-b5d3c80fdc8c}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{3755EBE5-CAD0-4E6A-9DDA-423C02778A56}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{EB144C3F-D6BC-4DBE-A7F0-E17BF051C76F}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{EE55FACE-2433-42F5-A140-E9CFF57CD6CB}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="grn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="grn_Name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8A8824A6-7E20-4252-A623-E7B472B5474F}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ddf346b3-3cf1-4af1-a466-a209bb11e0e8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Retail Order" languagecode="1033" />
+                        </labels>
+                        <control id="grn_retailorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="grn_retailorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a698c864-a1a3-48df-97c9-1ec7e60a0b49}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Product" languagecode="1033" />
+                        </labels>
+                        <control id="grn_product" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="grn_product" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5f3f044e-d46b-4efb-9d4f-9a94a4f2cad9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Quantity" languagecode="1033" />
+                        </labels>
+                        <control id="grn_quantity" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="grn_quantity" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aa1716f0-dcbe-4479-8b32-01f0819d3b2b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit Price" languagecode="1033" />
+                        </labels>
+                        <control id="grn_unitprice" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="grn_unitprice" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{724be64d-57b7-40e7-858d-f23116815a4d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Discount" languagecode="1033" />
+                        </labels>
+                        <control id="grn_discount" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="grn_discount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{44316362-c31a-4406-b1f9-8bd3a31042c5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Line Total" languagecode="1033" />
+                        </labels>
+                        <control id="grn_linetotal" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="grn_linetotal" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{2bead643-3d08-42e6-97a0-2c56b670f2a6}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{de53ac7b-8bda-4168-848e-33cd7753a462}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{cfcf61d9-800d-455b-893a-401b8b35dc2e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{23c4e1bc-dd52-46f4-8a61-157a60568ba1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{7b9b5e3a-4f3d-4718-a515-7a3709f4be98}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{6af3bbb0-7959-4902-bddb-fc39e7969147}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{eee3acaf-ba23-4356-a25a-fcbbdaf3963d}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{92d1fd8d-a6db-4fae-9756-c32e002e2ec1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

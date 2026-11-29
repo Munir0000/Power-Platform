@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{76c668e6-4968-4836-b06c-244a67607376}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="grnai_name" select="1" icon="1" preview="1">
+        <row name="result" id="grnai_salesorderid">
+          <cell name="grnai_name" width="120" />
+          <cell name="grnai_deliverydate" width="120" />
+          <cell name="grnai_ordertype" width="130" />
+          <cell name="grnai_warehouse" width="170" />
+          <cell name="grnai_subtotal" width="100" />
+          <cell name="grnai_tax" width="90" />
+          <cell name="grnai_grandtotal" width="110" />
+          <cell name="createdon" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="grnai_salesorder">
+          <attribute name="grnai_salesorderid" />
+          <attribute name="grnai_name" />
+          <attribute name="grnai_deliverydate" />
+          <attribute name="grnai_ordertype" />
+          <attribute name="grnai_warehouse" />
+          <attribute name="grnai_subtotal" />
+          <attribute name="grnai_tax" />
+          <attribute name="grnai_grandtotal" />
+          <attribute name="createdon" />
+          <order attribute="grnai_name" descending="true" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Sales Orders (GRN)" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

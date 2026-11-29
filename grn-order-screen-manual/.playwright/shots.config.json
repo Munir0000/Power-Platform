@@ -1,0 +1,12 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "launchOptions": { "channel": "chrome", "headless": false },
+    "isolated": true,
+    "contextOptions": {
+      "deviceScaleFactor": 2,
+      "viewport": { "width": 1440, "height": 900 },
+      "storageState": ".auth/state.json"
+    }
+  }
+}

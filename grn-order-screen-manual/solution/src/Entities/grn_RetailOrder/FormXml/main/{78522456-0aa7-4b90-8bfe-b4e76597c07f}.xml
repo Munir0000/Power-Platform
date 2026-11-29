@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{78522456-0aa7-4b90-8bfe-b4e76597c07f}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{23107E9B-94AC-4A57-9CAD-6FF710C5E4E9}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{74913328-D2BB-479B-801E-962C89B7AE31}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{FF398E36-0FFE-4A5B-BFF1-EE90DC8AC7FB}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="grn_ordernumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="grn_OrderNumber" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{747A6BB5-371F-4154-87E0-EA001519453F}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a75557d2-9556-4ff2-a58d-ee72ba8b1cd9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Order Number" languagecode="1033" />
+                        </labels>
+                        <control id="grn_ordernumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="grn_ordernumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e7a9e149-43c3-472f-a44e-d9e6508686c4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Delivery Date" languagecode="1033" />
+                        </labels>
+                        <control id="grn_deliverydate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="grn_deliverydate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{41367b20-afe4-4219-a864-f38b587d2d8e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Order Type" languagecode="1033" />
+                        </labels>
+                        <control id="grn_ordertype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="grn_ordertype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3cd5bbd2-e068-4625-b324-6c442b710c3d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Warehouse" languagecode="1033" />
+                        </labels>
+                        <control id="grn_warehouse" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="grn_warehouse" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7369943e-e615-4477-ba32-e82082310d37}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="grn_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="grn_notes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{384fc4a1-8e41-4945-b800-2cf934c9d59b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Subtotal" languagecode="1033" />
+                        </labels>
+                        <control id="grn_subtotal" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="grn_subtotal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8519815f-d329-474a-bb7d-91942ba1eb0e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tax" languagecode="1033" />
+                        </labels>
+                        <control id="grn_tax" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="grn_tax" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d517c636-aa64-4601-933f-739a7132d149}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Grand Total" languagecode="1033" />
+                        </labels>
+                        <control id="grn_grandtotal" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="grn_grandtotal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{d3dfc485-f1d2-454a-9f34-fa58fc20f66c}" colspan="1" rowspan="6">
+                        <labels>
+                          <label description="New (deprecated) editable grid" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="cc_1795550476841" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{531bff0a-ee82-40aa-9dd2-9b2b0bfa880a}">
+                          <parameters>
+                            <TargetEntityType>grn_retailorder</TargetEntityType>
+                            <ViewId>{0ccb9eb3-13d3-4e81-bb4c-ab111b082198}</ViewId>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <IsUserView>false</IsUserView>
+                            <RecordsPerPage>4</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{6a145fa3-718b-4e13-80b1-ac09bc0a9741}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{1e9fb2ad-1349-4d9b-a3ef-b483a591eff9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{2a36689e-54fc-43e8-b2d3-3117d69636bd}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{38de2776-491d-487b-9f9f-0cefa285834f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{d63f28e9-7bd4-4b0b-91da-6679250f2842}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{b950917c-68c7-4aba-bbc7-c7fc497808fe}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{ec77d6d9-3e6f-4b6a-9c12-fdaea06d29ec}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{d6dbadf1-e740-4d59-bd19-85e2765fb10b}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{531bff0a-ee82-40aa-9dd2-9b2b0bfa880a}">
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+            <parameters>
+              <TargetEntityType>grn_retailorder</TargetEntityType>
+              <ViewId>{0ccb9eb3-13d3-4e81-bb4c-ab111b082198}</ViewId>
+              <EnableViewPicker>false</EnableViewPicker>
+              <IsUserView>false</IsUserView>
+              <RecordsPerPage>4</RecordsPerPage>
+            </parameters>
+          </customControl>
+          <customControl id="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+            <parameters>
+              <TargetEntityType>grn_retailorder</TargetEntityType>
+              <ViewId>{0ccb9eb3-13d3-4e81-bb4c-ab111b082198}</ViewId>
+              <EnableViewPicker>false</EnableViewPicker>
+              <IsUserView>false</IsUserView>
+              <RecordsPerPage>4</RecordsPerPage>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0ccb9eb3-13d3-4e81-bb4c-ab111b082198}</ViewId>
+                <TargetEntityType>grn_retailorder</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName />
+                <FilteredViewIds />
+              </data-set>
+              <data-set name="SubGrid">
+                <ViewId>{07028b5e-72ab-4a05-9c98-0fb69bcaab47}</ViewId>
+                <TargetEntityType>grn_retailorderline</TargetEntityType>
+                <IsUserView>false</IsUserView>
+              </data-set>
+              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
+              <EnableEditing type="Enum" static="true">yes</EnableEditing>
+              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
+              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
+              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
+              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
+              <EnableJumpBar type="Enum" static="true">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0ccb9eb3-13d3-4e81-bb4c-ab111b082198}</ViewId>
+                <TargetEntityType>grn_retailorder</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName />
+                <FilteredViewIds />
+              </data-set>
+              <data-set name="SubGrid">
+                <ViewId>{07028b5e-72ab-4a05-9c98-0fb69bcaab47}</ViewId>
+                <TargetEntityType>grn_retailorderline</TargetEntityType>
+                <IsUserView>false</IsUserView>
+              </data-set>
+              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
+              <EnableEditing type="Enum" static="true">yes</EnableEditing>
+              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
+              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
+              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
+              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
+              <EnableJumpBar type="Enum" static="true">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.Grid.GridControl">
+            <parameters>
+              <data-set name="Grid">
+                <ViewId>{0ccb9eb3-13d3-4e81-bb4c-ab111b082198}</ViewId>
+                <TargetEntityType>grn_retailorder</TargetEntityType>
+                <IsUserView>false</IsUserView>
+                <EnableViewPicker>false</EnableViewPicker>
+                <RelationshipName />
+                <FilteredViewIds />
+              </data-set>
+              <data-set name="SubGrid">
+                <ViewId>{07028b5e-72ab-4a05-9c98-0fb69bcaab47}</ViewId>
+                <TargetEntityType>grn_retailorderline</TargetEntityType>
+                <IsUserView>false</IsUserView>
+              </data-set>
+              <EnableGroupBy type="Enum" static="true">yes</EnableGroupBy>
+              <EnableEditing type="Enum" static="true">yes</EnableEditing>
+              <ReflowBehavior type="Enum" static="true">GridOnly</ReflowBehavior>
+              <ListLayoutDirection type="Enum" static="true">Vertical</ListLayoutDirection>
+              <EnableSubGridAutoCollapse type="Enum" static="true">false</EnableSubGridAutoCollapse>
+              <EnableFiltering type="Enum" static="true">yes</EnableFiltering>
+              <HideNestedGridColumnHeader type="Enum" static="true">no</HideNestedGridColumnHeader>
+              <EnableJumpBar type="Enum" static="true">yes</EnableJumpBar>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

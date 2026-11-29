@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{0581c260-c2f5-4d77-a037-826f4d29343c}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="grnai_name" select="1" icon="1" preview="1">
+        <row name="result" id="grnai_warehouseid">
+          <cell name="grnai_name" width="300" />
+          <cell name="grnai_code" width="120" />
+          <cell name="createdon" width="140" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="grnai_warehouse">
+          <attribute name="grnai_warehouseid" />
+          <attribute name="grnai_name" />
+          <attribute name="grnai_code" />
+          <attribute name="createdon" />
+          <order attribute="grnai_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Warehouses" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
