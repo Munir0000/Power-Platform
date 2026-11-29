@@ -86,7 +86,7 @@ This is my **public workshop**. I've spent 5+ years shipping Microsoft business 
 
 ## ⭐ Featured build: GRN Order Screen (AI-built)
 
-<a href="./grn-order-screen"><img src="./grn-order-screen/docs/images/hero-desktop.webp" alt="GRN order screen, published Canvas app on desktop" width="100%"></a>
+<a href="./grn-order-screen"><img src="./grn-order-screen/docs/images/view-desktop.webp" alt="GRN order screen, published Canvas app on desktop" width="100%"></a>
 
 <table>
 <tr>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_grnai_salesorder" />
+  <EntityRelationship Name="business_unit_grnai_salesorderline" />
+  <EntityRelationship Name="grnai_product_salesorderline" />
+  <EntityRelationship Name="grnai_salesorder_salesorderline" />
+  <EntityRelationship Name="grnai_warehouse_salesorder" />
+  <EntityRelationship Name="lk_grnai_product_createdby" />
+  <EntityRelationship Name="lk_grnai_product_modifiedby" />
+  <EntityRelationship Name="lk_grnai_salesorder_createdby" />
+  <EntityRelationship Name="lk_grnai_salesorder_modifiedby" />
+  <EntityRelationship Name="lk_grnai_salesorderline_createdby" />
+  <EntityRelationship Name="lk_grnai_salesorderline_modifiedby" />
+  <EntityRelationship Name="lk_grnai_warehouse_createdby" />
+  <EntityRelationship Name="lk_grnai_warehouse_modifiedby" />
+  <EntityRelationship Name="organization_grnai_product" />
+  <EntityRelationship Name="organization_grnai_warehouse" />
+  <EntityRelationship Name="owner_grnai_salesorder" />
+  <EntityRelationship Name="owner_grnai_salesorderline" />
+  <EntityRelationship Name="team_grnai_salesorder" />
+  <EntityRelationship Name="team_grnai_salesorderline" />
+  <EntityRelationship Name="TransactionCurrency_grnai_Product" />
+  <EntityRelationship Name="TransactionCurrency_grnai_SalesOrder" />
+  <EntityRelationship Name="TransactionCurrency_grnai_SalesOrderLine" />
+  <EntityRelationship Name="user_grnai_salesorder" />
+  <EntityRelationship Name="user_grnai_salesorderline" />
+</EntityRelationships>
