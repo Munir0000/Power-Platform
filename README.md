@@ -117,7 +117,7 @@ Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright
 
 ## ⭐ Featured build: GRN Order Screen (hand-built)
 
-<a href="./grn-order-screen-manual"><img src="./grn-order-screen-manual/docs/images/view-desktop.webp" alt="GRN order screen, hand-built Canvas app on desktop" width="100%"></a>
+<a href="./grn-order-screen"><img src="./grn-order-screen/docs/images/view-desktop.webp" alt="GRN order screen, hand-built Canvas app on desktop" width="100%"></a>
 
 <table>
 <tr>
@@ -137,8 +137,8 @@ The same order-screen design built **by hand in Power Apps Studio** on its own D
 Canvas · Dataverse · Power Fx · Playwright
 
 **Explore**
-📂 [Showcase and screenshots](./grn-order-screen-manual)
-🎬 [Order flow GIF](./grn-order-screen-manual/docs/images/order-flow.gif)
+📂 [Showcase and screenshots](./grn-order-screen)
+🎬 [Order flow GIF](./grn-order-screen/docs/images/order-flow.gif)
 
 </td>
 </tr>
@@ -180,7 +180,7 @@ Code App · React · TypeScript · Dataverse
 | Project | What it is | Stack |
 | --- | --- | --- |
 | [GRN Order Screen](./grn-order-screen-ai) | Retail order screen rebuilt from an architect's design as a responsive Canvas app on Dataverse, authored through the Canvas Authoring MCP with Claude Code and verified end to end with Playwright | Canvas · Dataverse · Power Fx · Claude Code · MCP · Playwright |
-| [GRN Order Screen (hand-built)](./grn-order-screen-manual) | The same retail order screen built by hand in Power Apps Studio on its own Dataverse tables, with desktop, tablet and phone layouts and an order flow verified with Playwright | Canvas · Dataverse · Power Fx · Playwright |
+| [GRN Order Screen (hand-built)](./grn-order-screen) | The same retail order screen built by hand in Power Apps Studio on its own Dataverse tables, with desktop, tablet and phone layouts and an order flow verified with Playwright | Canvas · Dataverse · Power Fx · Playwright |
 | [Asset Register](./asset-register) | Code app for tracking equipment, sites and 1–5 condition checks, with server-side filtering and a per-site overview | Code App · React · TypeScript · Dataverse |
 | [Portfolio Solution](./solution) | Unpacked Dataverse solution behind the Asset Register: tables, choices, three security roles, a secured cost column and the packaged app | Dataverse · Solution Packager |
 | [Service Desk](./service-desk) | Case management with four no-code business rules, a branching business process flow (Approve or Diagnose) and role-based security. Built with Claude Code and the model-apps plugin, with the rules and process flow built by hand | Model-driven · Dataverse · BPF · Business Rules · Claude Code |

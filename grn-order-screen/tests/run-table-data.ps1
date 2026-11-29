@@ -1,5 +1,5 @@
 # Fills the IDs from .auth/targets.json (gitignored) into a temporary copy of table-data-capture.js and runs it
-# in the open playwright-cli session "grnm". Run from the grn-order-screen-manual folder.
+# in the open playwright-cli session "grnm". Run from the grn-order-screen folder.
 $t = Get-Content .auth/targets.json -Raw | ConvertFrom-Json
 $s = Get-Content tests/table-data-capture.js -Raw
 $s = $s.Replace('__ENV__', $t.env).Replace('__SOLUTION__', $t.solution).Replace('__ORDERS__', $t.orders).Replace('__PRODUCTS__', $t.products).Replace('__LINES__', $t.lines)

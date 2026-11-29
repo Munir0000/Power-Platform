@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../assets/readme/banners/grn-order-screen-manual.svg" alt="GRN Order Screen, hand-built: a Canvas app built step by step in Power Apps Studio and verified with Playwright" width="100%">
+  <img src="../assets/readme/banners/grn-order-screen.svg" alt="GRN Order Screen: the retail order screen recreated from its design as a Canvas app in Power Apps Studio and verified with Playwright" width="100%">
 </p>
 
-**The same retail order screen as [grn-order-screen-ai](../grn-order-screen-ai), built by hand in Power Apps Studio on its own Dataverse tables: three layouts (desktop, tablet, phone), named-formula theming, reusable components, and an order flow verified end to end in the published app.**
+**The GRN retail order screen, recreated from its design as a Canvas app on Dataverse: three layouts (desktop, tablet, phone), named-formula theming, reusable components, and an order flow verified end to end in the published app.**
 
 <p>
   <img src="https://img.shields.io/badge/Canvas%20App-742774?style=flat-square" alt="Canvas App">

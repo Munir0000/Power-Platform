@@ -1,4 +1,4 @@
-// Showcase captures of the published GRN Order Screen (hand-built version).
+// Showcase captures of the published GRN Order Screen (recreated in Power Apps Studio).
 // Run with: npx playwright cli -s=grnm run-code --filename=tests/showcase-capture.js
 // The session is opened with deviceScaleFactor 2 (.playwright/shots.config.json), so every PNG is 2x.
 // Full-page screenshots keep the Power Apps header with the app name. Output goes to showcase-raw/ (gitignored);

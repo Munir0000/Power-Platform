@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/readme/banners/grn-order-screen.svg" alt="GRN Order Screen: a Canvas app built through the Canvas Authoring MCP and verified with Playwright" width="100%">
+  <img src="../assets/readme/banners/grn-order-screen-ai.svg" alt="GRN Order Screen: a Canvas app built through the Canvas Authoring MCP and verified with Playwright" width="100%">
 </p>
 
 **A retail order-taking screen rebuilt from an architect's design as a Power Apps Canvas app on Dataverse, authored end to end with Claude Code through the Canvas Authoring MCP server, and verified in the published app with Playwright.**
