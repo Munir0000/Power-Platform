@@ -17,9 +17,10 @@
 
 1. [The order flow, end to end](#1-the-order-flow-end-to-end)
 2. [Results](#2-results)
-3. [Screenshots](#3-screenshots)
-4. [Solution](#4-solution)
-5. [Data model](#5-data-model)
+3. [Reusable components](#3-reusable-components)
+4. [Screenshots](#4-screenshots)
+5. [Solution](#5-solution)
+6. [Data model](#6-data-model)
 
 ---
 
@@ -63,7 +64,71 @@
 | **impeccable** · **Emil Kowalski** design skills | Hierarchy, 4-point spacing, AA contrast, empty and disabled states; instant feedback, consistent press and focus states, aligned money columns |
 | **Dataverse Web API** | Created the publisher, solution, choices, 4 tables, relationships and key; seeded the data; verified the saved order |
 
-## 3. Screenshots
+## 3. Reusable components
+
+The screen is assembled from three canvas components, plus shared design tokens and functions in `App.Formulas`. Each component adapts to the window width by itself, so desktop, tablet and phone use the same component. Source: [`src/Components`](src/Components).
+
+### cmpHeader: visit header
+
+<img src="docs/images/comp-header-desktop.webp" alt="cmpHeader on desktop: visit date and time, Customer 360, Back and Next Step" width="100%">
+
+<table>
+<tr>
+<td width="66%"><img src="docs/images/comp-header-tablet.webp" alt="cmpHeader on tablet: shorter date, Customer 360 becomes an icon button"></td>
+<td width="34%"><img src="docs/images/comp-header-phone.webp" alt="cmpHeader on phone: compact date, Back becomes an arrow"></td>
+</tr>
+<tr><td align="center">Tablet: shorter date, icon-only Customer 360</td><td align="center">Phone: compact date, arrow Back</td></tr>
+</table>
+
+| Property | Kind | Purpose |
+|---|---|---|
+| `Title` | Input (Text) | The visit date and time slot |
+| `OnBack` · `OnCustomer360` · `OnNextStep` | Event | Raised to the host screen, so the component holds no navigation logic |
+
+### cmpStepBar: process indicator
+
+<img src="docs/images/comp-stepbar-desktop.webp" alt="cmpStepBar on desktop: six labelled steps, four complete, Order current, Finalization upcoming" width="100%">
+
+<table>
+<tr>
+<td width="66%"><img src="docs/images/comp-stepbar-tablet.webp" alt="cmpStepBar on tablet: only the current step keeps its label"></td>
+<td width="34%"><img src="docs/images/comp-stepbar-phone.webp" alt="cmpStepBar on phone: circles only"></td>
+</tr>
+<tr><td align="center">Tablet: only the current step keeps its label</td><td align="center">Phone: circles only</td></tr>
+</table>
+
+| Property | Kind | Purpose |
+|---|---|---|
+| `Steps` | Input (Table `{Num, Label}`) | The steps to show |
+| `CurrentStep` | Input (Number) | Earlier steps show as complete, this one as current, later ones as upcoming |
+
+### cmpSideNav: navigation rail
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/images/comp-sidenav-desktop.webp" alt="cmpSideNav on desktop: GRN brand, labelled items, Calendar selected" width="124"><br>Desktop: brand and labels</td>
+<td align="center" valign="top"><img src="docs/images/comp-sidenav-tablet.webp" alt="cmpSideNav on tablet: icon rail" width="77"><br>Tablet: icon rail</td>
+<td valign="top">
+
+| Property | Kind | Purpose |
+|---|---|---|
+| `SelectedKey` | Input (Text) | Highlights the item whose key matches |
+
+The items come from the `NavItems` table in `App.Formulas`. On phones the rail is hidden.
+
+</td>
+</tr>
+</table>
+
+### Shared formulas (`App.Formulas`)
+
+| Name | What it is |
+|---|---|
+| `ThemeColors` · `Space` · `Radius` · `FontSize` · `Sizes` | Design tokens: every colour, spacing, radius and size in the app |
+| `IsPhone` · `IsCompact` · `Scale` | Breakpoints and scaling that every component and the screen read |
+| `LineTotal()` · `TaxAmount()` · `GrandTotal()` · `Money()` | User-defined functions for the order maths and money formatting |
+
+## 4. Screenshots
 
 All captured at 2× from the published app, with the Power Apps header and app name.
 
@@ -102,7 +167,7 @@ All captured at 2× from the published app, with the Power Apps header and app n
 | <img src="docs/images/data-products.webp" alt="Products table data"> **Products**: 10 items, 3 categories, 2 brands, with images | <img src="docs/images/data-warehouses.webp" alt="Warehouses table data"> **Warehouses** |
 | <img src="docs/images/data-orders.webp" alt="Sales Orders table data"> **Sales Orders** created by the app (autonumber, totals) | <img src="docs/images/data-order-lines.webp" alt="Sales Order Lines table data"> **Sales Order Lines** with price snapshot and discount |
 
-## 4. Solution
+## 5. Solution
 
 **[⬇ GRNAIOrderScreen_1_0_0_1.zip](solution/GRNAIOrderScreen_1_0_0_1.zip)**: unmanaged solution export, ready to import. Unpacked source in [`solution/src`](solution/src).
 
@@ -119,7 +184,7 @@ All captured at 2× from the published app, with the Power Apps header and app n
 
 The app's `.pa.yaml` source is in [`src/`](src), the Dataverse scripts and seed data in [`dataverse/`](dataverse), the Playwright scripts in [`tests/`](tests).
 
-## 5. Data model
+## 6. Data model
 
 <p align="center">
   <img src="docs/images/erd.webp" alt="Entity relationship diagram: product and sales order line (restrict delete), sales order and sales order line (parental cascade), warehouse and sales order (restrict delete), with each table's columns" width="100%">
