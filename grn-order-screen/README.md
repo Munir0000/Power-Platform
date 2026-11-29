@@ -16,9 +16,10 @@
 
 1. [The order flow, end to end](#1-the-order-flow-end-to-end)
 2. [Results](#2-results)
-3. [Screenshots](#3-screenshots)
-4. [Solution](#4-solution)
-5. [Data model](#5-data-model)
+3. [Reusable components](#3-reusable-components)
+4. [Screenshots](#4-screenshots)
+5. [Solution](#5-solution)
+6. [Data model](#6-data-model)
 
 ---
 
@@ -59,7 +60,44 @@
 | **Dataverse** | Three tables with choices, an alternate key on product code, an autonumber order number and a parental relationship to the order lines |
 | **Playwright** | Ran the order flow in the published app and captured every image on this page at 2× ([`tests/`](tests)) |
 
-## 3. Screenshots
+## 3. Reusable components
+
+Two canvas components hold the app's navigation. Each is built once and driven by input properties, so the screen only passes data in (`colNav`, `colSteps`) and the layout adapts on its own.
+
+### `cmpSideNav`: side navigation
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/images/component-sidenav-desktop.webp" alt="Side nav on desktop: logo, icons with labels, Calendar selected" height="420"><br><b>Desktop:</b> icons with labels</td>
+<td width="50%" align="center"><img src="docs/images/component-sidenav-tablet.webp" alt="Side nav on tablet: icon rail, Calendar selected" height="420"><br><b>Tablet:</b> icon rail</td>
+</tr>
+</table>
+
+| Property | Kind | What it does |
+|---|---|---|
+| `NavItems` | Input · table | One row per item with its label and outline SVG icon; the screen passes `colNav` |
+| `SelectedItem` | Input · text | The item shown as selected (`"Calendar"`) |
+| `ShowLabels` | Input · boolean | Labels under the icons on desktop, icons only on tablet (`nfIsDesktop`) |
+| `Accent` | Input · colour | Fill of the selected item |
+| `SelectedLabel` | Output · text | The label of the item the user picked, readable from the screen |
+
+On phone the screen hides the component and shows a bottom nav bar built from the same `colNav` collection.
+
+### `cmpStepper`: visit progress
+
+<p align="center"><img src="docs/images/component-stepper-desktop.webp" alt="Stepper on desktop: six steps with titles, Order is the current step" width="100%"><br><b>Desktop:</b> numbers, titles and connector lines</p>
+
+<p align="center"><img src="docs/images/component-stepper-tablet.webp" alt="Stepper on tablet: six steps with titles and short connectors" width="78%"><br><b>Tablet:</b> titles kept, connectors shorten</p>
+
+<p align="center"><img src="docs/images/component-stepper-phone.webp" alt="Stepper on phone: six numbered circles without titles" width="300"><br><b>Phone:</b> circles only</p>
+
+| Property | Kind | What it does |
+|---|---|---|
+| `Steps` | Input · table | One row per step with its number, title and status (`Done`, `Current` or `Todo`); the screen passes `colSteps` |
+
+The status sets each step's style: done steps are filled green, the current step has a green outline and a bold title, and upcoming steps are grey. Every step gets an equal share of the width, and a title hides when its step is narrower than 140 px, which is why the phone shows circles only.
+
+## 4. Screenshots
 
 All captured at 2× from the published app, with the Power Apps header and app name.
 
@@ -103,7 +141,7 @@ All captured at 2× from the published app, with the Power Apps header and app n
 | <img src="docs/images/data-products.webp" alt="Retail Product table data"> **Retail Products**: 5 products with code, brand, category and image | <img src="docs/images/data-orders.webp" alt="Retail Order table data"> **Retail Orders** created by the app (autonumber, delivery details, totals) |
 | <img src="docs/images/data-order-lines.webp" alt="Retail Order Line table data"> **Retail Order Lines** with quantity, unit price, discount and line total | **Choices**: Category (2), Brand (5), Order Type (Regular, Urgent, Pre-Order) and Warehouse (3 distribution centres) are local choice columns |
 
-## 4. Solution
+## 5. Solution
 
 **[⬇ GRNRetailOrder_1_0_0_0.zip](solution/GRNRetailOrder_1_0_0_0.zip)**: unmanaged solution export, ready to import. Unpacked source in [`solution/src`](solution/src).
 
@@ -121,7 +159,7 @@ All captured at 2× from the published app, with the Power Apps header and app n
 
 The Playwright scripts that took every image are in [`tests/`](tests).
 
-## 5. Data model
+## 6. Data model
 
 <p align="center">
   <img src="docs/images/erd.webp" alt="Entity relationship diagram: retail product to retail order line (remove link on delete), retail order to retail order line (parental cascade), with each table's columns" width="100%">
