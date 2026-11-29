@@ -83,6 +83,16 @@ flowchart LR
   <img src="docs/images/order-flow.gif" alt="Order flow: seed cart, remove Robusta, search, add, set quantity and discount, create order, success notification, empty state" width="100%">
 </p>
 
+## Screens in detail
+
+| | |
+|---|---|
+| <img src="docs/images/02-search.webp" alt="Search by name or code"> **Delegated search** by name or product code | <img src="docs/images/07-category-filter.webp" alt="Category filter open"> **Category and brand filters** from Dataverse choices |
+| <img src="docs/images/03-discount-picker.webp" alt="Discount picker on a cart line"> **Per-line discount**, totals update instantly | <img src="docs/images/04-ready-to-submit.webp" alt="Notes with live counter and matching totals"> **Live 0/500 notes counter**, totals match the design |
+| <img src="docs/images/05-order-created.webp" alt="Order created notification"> **Create Order**: header + 3 lines in one bulk write | <img src="docs/images/06-empty-state.webp" alt="Empty cart state"> **Designed empty state**, actions disabled until valid |
+
+<p align="center"><img src="docs/images/08-phone-cart.webp" alt="Phone cart with wrapped lines" width="320"></p>
+
 ## Data model
 
 <p align="center">
@@ -130,13 +140,6 @@ Patch('Sales Order Lines', ForAll(colCart, Defaults('Sales Order Lines')), ForAl
 ```
 
 **Responsive from tokens, not per control.** `ViewW = App.Width / UnitsPerPx`, `IsPhone`, `IsCompact` and `Scale` live in `App.Formulas`, so 109 sizes respond together.
-
-## What I learned
-
-- **Phone-format apps render at 2×.** The player lays the app out on a 200% canvas and scales it by 0.5, so `App.Width` is double the real width. Playwright measured it, and one `UnitsPerPx` conversion fixed every breakpoint.
-- **Don't flip `LayoutDirection` by screen size.** The runtime then ignores child heights. A row that wraps gives the same stacking and keeps them.
-- **The MCP can't create component custom properties** (the service returns HTTP 500), and galleries can't host components. I created the properties in Studio; the qty stepper uses the native number input.
-- **Test the published app, not your cache.** The player caches builds in IndexedDB and Cache Storage, so every Playwright run first checks it's on the fresh build.
 
 ## What's in this folder
 
